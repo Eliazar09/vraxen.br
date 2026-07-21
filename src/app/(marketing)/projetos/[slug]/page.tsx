@@ -20,14 +20,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const automationSteps = [
-  { num: '01', label: 'Escolha o nicho e a cidade', desc: 'Ex: "joalherias em São Paulo" — você define o alvo e a quantidade de leads por rodada.' },
-  { num: '02', label: 'Busca automática no Google Maps', desc: 'O fluxo encontra empresas com nome, telefone, nota e endereço — sem pesquisa manual.' },
+  { num: '01', label: 'Escolha o nicho e a cidade', desc: 'Ex: "joalherias em São Paulo", você define o alvo e a quantidade de leads por rodada.' },
+  { num: '02', label: 'Busca automática no Google Maps', desc: 'O fluxo encontra empresas com nome, telefone, nota e endereço, sem pesquisa manual.' },
   { num: '03', label: 'Normalização dos dados', desc: 'Limpa telefones, remove duplicatas e organiza os campos para uso imediato.' },
   { num: '04', label: 'Segmentação por perfil', desc: 'Separa quem não tem site (cliente em potencial) de quem já tem (oportunidade de redesign).' },
   { num: '05', label: 'Validação de WhatsApp', desc: 'Confirma se o número tem WhatsApp ativo via API antes de qualquer envio.' },
-  { num: '06', label: 'Envio da primeira mensagem', desc: 'Mensagem personalizada disparada automaticamente — você só personaliza o texto uma vez.' },
+  { num: '06', label: 'Envio da primeira mensagem', desc: 'Mensagem personalizada disparada automaticamente, você só personaliza o texto uma vez.' },
   { num: '07', label: 'Anti-bloqueio inteligente', desc: 'Intervalo aleatório de 60–150s entre envios para imitar comportamento humano.' },
-  { num: '08', label: 'Log completo de resultados', desc: 'Registra quem recebeu, quando e o que respondeu — base para a próxima campanha.' },
+  { num: '08', label: 'Log completo de resultados', desc: 'Registra quem recebeu, quando e o que respondeu, base para a próxima campanha.' },
 ];
 
 function AutomationShowcase({ project }: { project: Project }) {
@@ -64,7 +64,7 @@ function AutomationShowcase({ project }: { project: Project }) {
             />
           </div>
           <p className="font-mono text-xs text-paper-soft/40 mt-4 text-center uppercase tracking-widest">
-            Fluxo visual construído no n8n — nenhuma linha de código necessária
+            Fluxo visual construído no n8n, nenhuma linha de código necessária
           </p>
         </div>
       </section>

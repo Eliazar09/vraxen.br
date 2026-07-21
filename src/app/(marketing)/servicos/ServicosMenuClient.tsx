@@ -13,10 +13,10 @@ export default function ServicosMenuClient({ items }: { items: Item[] }) {
     <FlowingMenu
       items={items}
       bgColor="#080809"
-      textColor="#f5f3ee"
-      marqueeBgColor="#e63946"
-      marqueeTextColor="#f5f3ee"
-      borderColor="rgba(245,243,238,0.06)"
+      textColor="#EFEEE8"
+      marqueeBgColor="#EF0606"
+      marqueeTextColor="#EFEEE8"
+      borderColor="rgba(239,238,232,0.06)"
       speed={18}
     />
   );

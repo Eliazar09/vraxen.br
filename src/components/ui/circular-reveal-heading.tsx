@@ -120,7 +120,7 @@ export function CircularRevealHeading({ items, centerText, className, size = 'md
       style={{
         background: 'radial-gradient(circle at 40% 30%, rgb(var(--ink-2)), rgb(var(--ink)))',
         border: '1px solid rgb(255 255 255 / 0.07)',
-        boxShadow: '0 0 80px rgb(230 57 70 / 0.06), inset 0 0 40px rgb(0 0 0 / 0.4)',
+        boxShadow: '0 0 80px rgb(239 6 6 / 0.06), inset 0 0 40px rgb(0 0 0 / 0.4)',
         animation: 'crh-float 6s ease-in-out infinite',
       }}
     >
@@ -151,7 +151,7 @@ export function CircularRevealHeading({ items, centerText, className, size = 'md
         </AnimatePresence>
       </div>
 
-      {/* Rotating SVG text — GSAP */}
+      {/* Rotating SVG text, GSAP */}
       <div
         ref={rotatingRef}
         className="absolute inset-0"

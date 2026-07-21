@@ -33,7 +33,7 @@ export function SocialConnect() {
                 backgroundClip: 'text',
               }}
             >
-              Arvex
+              Vraxen
             </span>
           </h2>
         </Reveal>
@@ -48,10 +48,10 @@ export function SocialConnect() {
           <div className="inline-flex items-center gap-2 bg-ink-2 border border-white/[0.08] rounded-full p-3">
             {/* Instagram */}
             <a
-              href="https://www.instagram.com/arvexagency/"
+              href="https://www.instagram.com/vraxen/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram da Arvex Agency"
+              aria-label="Instagram da Vraxen"
               className="w-16 h-16 rounded-full flex items-center justify-center hover:bg-white/[0.06] transition-colors duration-200 group"
             >
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-paper-soft group-hover:text-paper transition-colors" aria-hidden="true">
@@ -66,7 +66,7 @@ export function SocialConnect() {
               href="https://www.facebook.com/profile.php?id=61577662511296"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Facebook da Arvex Agency"
+              aria-label="Facebook da Vraxen"
               className="w-16 h-16 rounded-full flex items-center justify-center hover:bg-white/[0.06] transition-colors duration-200 group"
             >
               <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" className="text-paper-soft group-hover:text-paper transition-colors" aria-hidden="true">
@@ -79,7 +79,7 @@ export function SocialConnect() {
               href={WA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="WhatsApp da Arvex Agency"
+              aria-label="WhatsApp da Vraxen"
               className="w-16 h-16 rounded-full flex items-center justify-center hover:bg-[#25D366]/10 transition-colors duration-200 group"
             >
               <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" className="text-paper-soft group-hover:text-[#25D366] transition-colors" aria-hidden="true">

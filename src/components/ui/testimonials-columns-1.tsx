@@ -46,7 +46,7 @@ export function TestimonialsColumn(props: {
                   &ldquo;{t.quote}&rdquo;
                 </p>
 
-                {/* Rating — traços */}
+                {/* Rating, traços */}
                 <div className="flex gap-1.5" aria-label={`Avaliação: ${t.rating} de 5`}>
                   {Array.from({ length: 5 }).map((_, idx) => (
                     <span

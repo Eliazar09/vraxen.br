@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
 import { Reveal } from '@/components/primitives/RevealText';
+import { Parallax } from '@/components/primitives/Parallax';
 import { ProjectCard } from '@/components/primitives/ProjectCard';
 import { projects, projectCategories } from '@/content/projects';
 import { cn } from '@/lib/utils';
@@ -19,10 +20,17 @@ export default function ProjetosPage() {
   return (
     <>
       {/* Hero */}
-      <section className="min-h-[45vh] flex items-end border-b border-white/[0.06]">
-        <div className="container pb-16 pt-[120px]">
+      <section className="min-h-[45vh] flex items-end border-b border-white/[0.06] relative overflow-hidden">
+        <Parallax speed={80} className="absolute -top-20 right-0 w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] pointer-events-none">
+          <div
+            aria-hidden="true"
+            className="w-full h-full rounded-full"
+            style={{ background: 'radial-gradient(circle, rgb(var(--wine) / 0.35) 0%, transparent 65%)' }}
+          />
+        </Parallax>
+        <div className="container pb-16 pt-[120px] relative z-10">
           <Reveal>
-            <p className="section-label mb-6">PROJETOS / WORK</p>
+            <p className="section-label mb-6">PROJETOS / PORTFÓLIO</p>
           </Reveal>
           <Reveal delay={0.1}>
             <h1 className="font-display font-light leading-tight" style={{ fontSize: 'var(--fs-h1)' }}>
@@ -30,8 +38,9 @@ export default function ProjetosPage() {
             </h1>
           </Reveal>
           <Reveal delay={0.18}>
-            <p className="font-mono text-xs text-paper-soft/40 uppercase tracking-widest mt-4">
-              Selected work — Portfolio
+            <p className="font-sans text-paper-dim mt-5 max-w-[52ch]" style={{ fontSize: 'var(--fs-lead)' }}>
+              Uma seleção do que já construímos: sites, sistemas web, ERPs e automações
+              para clientes no Brasil e no exterior.
             </p>
           </Reveal>
         </div>

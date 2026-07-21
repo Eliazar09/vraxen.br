@@ -38,17 +38,21 @@ const allTech: TechItem[] = [
   { name: 'Figma',       icon: <SiFigma />,           color: '#f24e1e' },
 ];
 
-/* ── Rotating Ring — uses GSAP for reliable rotation ── */
+/* ── Anel rotativo (GSAP) com pop-in em cascata ── */
 function RotatingRing({
   items,
   radius,
+  cardSize,
   duration,
   reverse,
+  baseDelay = 0,
 }: {
   items: TechItem[];
   radius: number;
+  cardSize: number;
   duration: number;
   reverse?: boolean;
+  baseDelay?: number;
 }) {
   const ringRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -80,6 +84,8 @@ function RotatingRing({
     };
   }, [duration, reverse]);
 
+  const iconSize = Math.max(14, cardSize * 0.4);
+
   return (
     <div
       ref={ringRef}
@@ -95,7 +101,6 @@ function RotatingRing({
     >
       {items.map((item, i) => {
         const angle = ((360 / items.length) * i - 90) * (Math.PI / 180);
-        const cardSize = 56;
         const halfCard = cardSize / 2;
         const x = Math.cos(angle) * radius + radius - halfCard;
         const y = Math.sin(angle) * radius + radius - halfCard;
@@ -108,14 +113,30 @@ function RotatingRing({
             style={{ left: x, top: y }}
           >
             <motion.div
+              initial={{ scale: 0, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, margin: '-10% 0px' }}
               whileHover={{ scale: 1.25, zIndex: 50 }}
-              className="group relative flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl border border-white/[0.08] bg-white/[0.03] cursor-pointer transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.08]"
-              style={{ boxShadow: `0 0 20px ${item.color}10` }}
+              transition={{
+                delay: baseDelay + i * 0.06,
+                type: 'spring',
+                stiffness: 220,
+                damping: 18,
+              }}
+              className="group relative flex items-center justify-center rounded-xl md:rounded-2xl border border-white/[0.08] bg-white/[0.03] cursor-pointer transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.08]"
+              style={{
+                width: cardSize,
+                height: cardSize,
+                boxShadow: `0 0 20px ${item.color}10`,
+              }}
             >
-              <span className="text-xl transition-colors duration-300" style={{ color: item.color }}>
+              <span
+                className="transition-colors duration-300"
+                style={{ color: item.color, fontSize: iconSize }}
+              >
                 {item.icon}
               </span>
-              <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-widest text-white/0 group-hover:text-white/80 transition-all duration-300 whitespace-nowrap">
+              <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-widest text-white/0 group-hover:text-white/80 transition-all duration-300 whitespace-nowrap hidden sm:block">
                 {item.name}
               </span>
               <div
@@ -130,7 +151,7 @@ function RotatingRing({
   );
 }
 
-/* ── Orbit Ring (decorative circle) ── */
+/* ── Anel decorativo ── */
 function OrbitRing({ radius, delay }: { radius: number; delay: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
@@ -138,7 +159,7 @@ function OrbitRing({ radius, delay }: { radius: number; delay: number }) {
   return (
     <motion.div
       ref={ref}
-      className="absolute rounded-full border border-white/[0.04]"
+      className="absolute rounded-full border border-white/[0.05]"
       style={{
         width: radius * 2,
         height: radius * 2,
@@ -154,37 +175,66 @@ function OrbitRing({ radius, delay }: { radius: number; delay: number }) {
   );
 }
 
-/* ── Center Pulse ── */
-function CenterCore() {
+/* ── Varredura tipo radar (animação extra) ── */
+function RadarSweep() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 rounded-full pointer-events-none"
+      style={{
+        background:
+          'conic-gradient(from 0deg, transparent 0deg, rgb(var(--red) / 0.10) 25deg, rgb(var(--wine-soft) / 0.06) 45deg, transparent 70deg)',
+        animation: 'orbit-cw 14s linear infinite',
+      }}
+    />
+  );
+}
+
+/* ── Núcleo central: wordmark v. sobre vermelho/vinho ── */
+function CenterCore({ size }: { size: number }) {
   const coreRef = useRef<HTMLDivElement>(null);
-  const letterRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (!coreRef.current || !letterRef.current) return;
-    const t1 = gsap.to(coreRef.current, { rotation: 360, duration: 20, ease: 'none', repeat: -1 });
-    const t2 = gsap.to(letterRef.current, { rotation: -360, duration: 20, ease: 'none', repeat: -1 });
-    return () => { t1.kill(); t2.kill(); };
+    if (!coreRef.current) return;
+    const t = gsap.to(coreRef.current, {
+      scale: 1.06,
+      duration: 2.2,
+      ease: 'sine.inOut',
+      yoyo: true,
+      repeat: -1,
+    });
+    return () => { t.kill(); };
   }, []);
 
   return (
     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+      {/* Aura pulsante */}
       <div
-        className="absolute -inset-8 rounded-full"
+        className="absolute rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgb(var(--red) / 0.15) 0%, transparent 70%)',
+          inset: -size * 0.6,
+          background:
+            'radial-gradient(circle, rgb(var(--red) / 0.28) 0%, rgb(var(--wine) / 0.18) 45%, transparent 72%)',
           animation: 'core-pulse 3s ease-in-out infinite',
         }}
       />
       <div
         ref={coreRef}
-        className="relative w-14 h-14 md:w-20 md:h-20 rounded-full border border-white/10 flex items-center justify-center"
+        className="relative rounded-full border border-white/15 flex items-center justify-center"
         style={{
-          background: 'radial-gradient(circle at 30% 30%, rgb(var(--red) / 0.3), rgb(var(--ink-2) / 0.8))',
-          boxShadow: '0 0 60px rgb(var(--red) / 0.2), inset 0 0 30px rgb(var(--red) / 0.1)',
+          width: size,
+          height: size,
+          background:
+            'radial-gradient(circle at 30% 28%, rgb(var(--red) / 0.95), rgb(var(--wine) / 0.95) 75%)',
+          boxShadow:
+            '0 0 80px rgb(var(--red) / 0.45), 0 0 30px rgb(var(--wine) / 0.5), inset 0 0 30px rgb(0 0 0 / 0.35)',
         }}
       >
-        <span ref={letterRef} className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
-          A
+        <span
+          className="wordmark font-display font-light text-paper lowercase leading-none select-none"
+          style={{ fontSize: size * 0.38 }}
+        >
+          v<span style={{ color: 'rgb(var(--ink))' }}>.</span>
         </span>
       </div>
     </div>
@@ -223,7 +273,7 @@ function Particles() {
   );
 }
 
-/* ── Bottom Stats ── */
+/* ── Stats ── */
 function TechCounter() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
@@ -248,28 +298,28 @@ function TechCounter() {
   return (
     <motion.div
       ref={ref}
-      className="grid grid-cols-3 gap-8 mt-20 pt-10 border-t border-white/[0.06]"
+      className="grid grid-cols-3 gap-4 sm:gap-8 mt-14 md:mt-20 pt-8 md:pt-10 border-t border-white/[0.06]"
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
       {stats.map((stat) => (
         <div key={stat.label} className="text-center">
-          <p className="font-display text-3xl md:text-4xl font-light text-paper mb-1">{stat.value}</p>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-paper-soft/50">{stat.label}</p>
+          <p className="font-display text-2xl sm:text-3xl md:text-4xl font-light text-paper mb-1">{stat.value}</p>
+          <p className="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-paper-soft/50">{stat.label}</p>
         </div>
       ))}
     </motion.div>
   );
 }
 
-/* ── Category Labels ── */
+/* ── Rótulos de categoria ── */
 function CategoryLabels() {
   const categories = [
-    { name: 'Frontend', position: 'top-4 left-4 md:top-8 md:left-8' },
-    { name: 'Backend',  position: 'top-4 right-4 md:top-8 md:right-8' },
-    { name: 'Automação', position: 'bottom-4 left-4 md:bottom-8 md:left-8' },
-    { name: 'Design',   position: 'bottom-4 right-4 md:bottom-8 md:right-8' },
+    { name: 'Frontend',  position: 'top-2 left-2 sm:top-4 sm:left-4 md:top-8 md:left-8' },
+    { name: 'Backend',   position: 'top-2 right-2 sm:top-4 sm:right-4 md:top-8 md:right-8' },
+    { name: 'Automação', position: 'bottom-2 left-2 sm:bottom-4 sm:left-4 md:bottom-8 md:left-8' },
+    { name: 'Design',    position: 'bottom-2 right-2 sm:bottom-4 sm:right-4 md:bottom-8 md:right-8' },
   ];
 
   return (
@@ -277,7 +327,7 @@ function CategoryLabels() {
       {categories.map((cat, i) => (
         <motion.span
           key={cat.name}
-          className={`absolute ${cat.position} font-mono text-[9px] uppercase tracking-[0.2em] text-white/20`}
+          className={`absolute ${cat.position} font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-white/25`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 + i * 0.15, duration: 0.8 }}
@@ -289,18 +339,28 @@ function CategoryLabels() {
   );
 }
 
-/* ── Main Component ── */
+/* ── Componente principal ── */
 export function StackSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const vizRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-10% 0px' });
-  const [isMobile, setIsMobile] = useState(false);
+  const [vizWidth, setVizWidth] = useState(700);
 
+  /* Medição fluida: as órbitas escalam com a largura real do container */
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
+    if (!vizRef.current) return;
+    const el = vizRef.current;
+    const measure = () => setVizWidth(el.clientWidth || 700);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
+
+  const factor = vizWidth / 700;
+  const radii = [140 * factor, 240 * factor, 320 * factor];
+  const cardSize = Math.max(32, Math.min(56, 56 * factor));
+  const coreSize = Math.max(52, Math.min(84, 84 * factor));
 
   const ring0 = allTech.slice(0, 6);
   const ring1 = allTech.slice(6, 13);
@@ -309,10 +369,20 @@ export function StackSection() {
   return (
     <section
       ref={sectionRef}
-      className="section border-b border-white/[0.06] overflow-hidden"
+      className="section border-b border-white/[0.06] overflow-hidden relative"
       aria-labelledby="stack-title"
     >
-      <div className="container">
+      {/* Fundo vinotinto sutil da seção */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 55% at 50% 45%, rgb(var(--wine) / 0.14) 0%, transparent 65%)',
+        }}
+      />
+
+      <div className="container relative">
         <div className="mb-10 md:mb-16 text-center">
           <Reveal>
             <p className="section-label mb-4">NOSSA STACK</p>
@@ -334,36 +404,43 @@ export function StackSection() {
             style={{ fontSize: 'var(--fs-h2)' } as React.CSSProperties}
           />
           <Reveal delay={0.35}>
-            <p className="font-sans text-paper-dim mt-6 max-w-[52ch] mx-auto">
+            <p className="font-sans text-paper-dim mt-6 max-w-[52ch] mx-auto px-4">
               As ferramentas mais modernas do mercado para garantir alta performance, segurança e automação.
             </p>
           </Reveal>
         </div>
 
-        {/* Orbital Visualization */}
+        {/* Visualização orbital, fluida em qualquer largura */}
         <motion.div
+          ref={vizRef}
           className="relative mx-auto overflow-hidden"
-          style={{ width: '100%', maxWidth: isMobile ? 340 : 700, aspectRatio: '1 / 1' }}
+          style={{ width: '100%', maxWidth: 700, aspectRatio: '1 / 1' }}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         >
+          {/* Brilho central vermelho/vinho */}
           <div
-            className="absolute inset-0 rounded-full opacity-30"
-            style={{ background: 'radial-gradient(circle at center, rgb(var(--red) / 0.08) 0%, transparent 60%)' }}
+            className="absolute inset-0 rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle at center, rgb(var(--red) / 0.12) 0%, rgb(var(--wine) / 0.08) 38%, transparent 62%)',
+            }}
           />
 
-          <OrbitRing radius={isMobile ? 70 : 140} delay={0.2} />
-          <OrbitRing radius={isMobile ? 120 : 240} delay={0.4} />
-          <OrbitRing radius={isMobile ? 160 : 320} delay={0.6} />
+          <RadarSweep />
+
+          <OrbitRing radius={radii[0]} delay={0.2} />
+          <OrbitRing radius={radii[1]} delay={0.4} />
+          <OrbitRing radius={radii[2]} delay={0.6} />
 
           <CategoryLabels />
           <Particles />
-          <CenterCore />
+          <CenterCore size={coreSize} />
 
-          <RotatingRing items={ring0} radius={isMobile ? 70 : 140} duration={25} />
-          <RotatingRing items={ring1} radius={isMobile ? 120 : 240} duration={35} reverse />
-          <RotatingRing items={ring2} radius={isMobile ? 160 : 320} duration={45} />
+          <RotatingRing items={ring0} radius={radii[0]} cardSize={cardSize} duration={25} baseDelay={0.3} />
+          <RotatingRing items={ring1} radius={radii[1]} cardSize={cardSize} duration={35} reverse baseDelay={0.5} />
+          <RotatingRing items={ring2} radius={radii[2]} cardSize={cardSize} duration={45} baseDelay={0.7} />
         </motion.div>
 
         <TechCounter />

@@ -2,17 +2,21 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Reveal } from '@/components/primitives/RevealText';
 import { MagneticLink } from '@/components/primitives/MagneticLink';
+import { RebrandNote } from '@/components/sections/RebrandNote';
+import { SobreTimeline } from './SobreTimeline';
+import { alternates } from '@/config/i18n';
 
 export const metadata: Metadata = {
-  title: 'Sobre',
-  description: 'Conheça a Arvex BR — creative studio de tecnologia baseado em Boa Vista, RR. Nossa história, princípios e as pessoas por trás do trabalho.',
+  title: 'Sobre a Vraxen',
+  description: 'Conheça a Vraxen, empresa brasileira de desenvolvimento web, sistemas e automação em Boa Vista, RR. Nossa história, princípios e o time por trás do trabalho.',
+  alternates: alternates('/sobre'),
 };
 
 const principles = [
   {
     number: '01',
     title: 'Obsessão com qualidade',
-    description: 'Cada detalhe importa. Um pixel errado, uma linha de código desnecessária, uma cor que não está no sistema — tudo isso importa. Nosso padrão não tem dia ruim.',
+    description: 'Cada detalhe importa. Um pixel errado, uma linha de código desnecessária, uma cor que não está no sistema, tudo isso importa. Nosso padrão não tem dia ruim.',
   },
   {
     number: '02',
@@ -32,12 +36,12 @@ const principles = [
 ];
 
 const timeline = [
-  { year: '2019', event: 'Primeiro projeto — site para clínica médica em Boa Vista' },
+  { year: '2019', event: 'Primeiro projeto, site para clínica médica em Boa Vista' },
   { year: '2020', event: 'Expansão para design de identidade visual e primeiros e-commerces' },
   { year: '2021', event: 'Início dos projetos de automação e sistemas com n8n' },
   { year: '2022', event: 'Primeiros clientes de outras regiões do Brasil e América Latina' },
   { year: '2023', event: 'Adição do serviço de edição de vídeo e design para social' },
-  { year: '2024', event: 'Rebranding da agência e lançamento deste novo site' },
+  { year: '2024', event: 'A marca Arvex se torna Vraxen e ganha um novo site' },
 ];
 
 export default function SobrePage() {
@@ -51,13 +55,16 @@ export default function SobrePage() {
           </Reveal>
           <Reveal delay={0.1}>
             <h1 className="font-display font-light leading-tight" style={{ fontSize: 'var(--fs-h1)' }}>
-              One Studio.
+              Um studio.
               <br />
               <em className="italic text-paper-dim">Seis disciplinas.</em>
             </h1>
           </Reveal>
         </div>
       </section>
+
+      {/* Rebrand Arvex -> Vraxen */}
+      <RebrandNote />
 
       {/* Manifesto longo */}
       <section className="section border-b border-white/[0.06]">
@@ -71,17 +78,17 @@ export default function SobrePage() {
             <div className="lg:col-span-7">
               <Reveal delay={0.1}>
                 <p className="font-sans text-paper-dim leading-relaxed mb-6" style={{ fontSize: 'var(--fs-lead)' }}>
-                  A Arvex BR nasceu em Boa Vista, Roraima — não por acidente, mas por convicção de que qualidade de execução não tem endereço. Somos a prova de que é possível entregar trabalho de referência internacional a partir da Amazônia.
+                  A Vraxen nasceu em Boa Vista, Roraima, não por acidente, mas por convicção de que qualidade de execução não tem endereço. Somos a prova de que é possível entregar trabalho de referência internacional a partir da Amazônia.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
                 <p className="font-sans text-paper-dim leading-relaxed mb-6" style={{ fontSize: 'var(--fs-lead)' }}>
-                  Não somos uma agência de 50 pessoas com contas gigantes e processo engessado. Somos um studio — pequeno por escolha, meticuloso por princípio. Cada projeto passa por um time reduzido que conhece profundamente o seu negócio.
+                  Não somos uma agência de 50 pessoas com contas gigantes e processo engessado. Somos um studio, pequeno por escolha, meticuloso por princípio. Cada projeto passa por um time reduzido que conhece profundamente o seu negócio.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>
                 <p className="font-sans text-paper-dim leading-relaxed" style={{ fontSize: 'var(--fs-lead)' }}>
-                  Integramos as seis disciplinas — sites, automação, e-commerce, identidade, vídeo e social — porque acreditamos que a melhor marca digital é aquela construída com consistência entre todos os pontos de contato, não terceirizada em pedaços para agências diferentes.
+                  Integramos as seis disciplinas (sites, automação, e-commerce, identidade, vídeo e social) porque acreditamos que a melhor marca digital é aquela construída com consistência entre todos os pontos de contato, não terceirizada em pedaços para agências diferentes.
                 </p>
               </Reveal>
             </div>
@@ -109,22 +116,13 @@ export default function SobrePage() {
         </div>
       </section>
 
-      {/* Linha do tempo */}
+      {/* Linha do tempo, com trilho que se preenche no scroll */}
       <section className="section border-b border-white/[0.06]">
         <div className="container">
           <Reveal>
             <p className="section-label mb-12">TRAJETÓRIA</p>
           </Reveal>
-          <div className="flex flex-col gap-0">
-            {timeline.map((item, i) => (
-              <Reveal key={item.year} delay={i * 0.06}>
-                <div className="grid grid-cols-12 gap-8 border-t border-white/[0.06] py-6">
-                  <span className="col-span-3 md:col-span-2 font-mono text-sm text-red">{item.year}</span>
-                  <p className="col-span-9 md:col-span-10 font-sans text-paper-dim">{item.event}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <SobreTimeline items={timeline} />
         </div>
       </section>
 

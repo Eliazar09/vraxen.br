@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       },
     ],
-    sitemap: 'https://www.arvexagency.online/sitemap.xml',
+    sitemap: 'https://www.vraxen.online/sitemap.xml',
   };
 }

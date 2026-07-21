@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { waLink } from '@/config/site';
 
-const HREF = waLink('Olá! Vim pelo site e quero saber mais sobre os serviços da Arvex.');
+const HREF = waLink('Olá! Vim pelo site e quero saber mais sobre os serviços da Vraxen.');
 
 export function WhatsAppButton() {
   const [visible, setVisible] = useState(false);
@@ -30,7 +30,7 @@ export function WhatsAppButton() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.96 }}
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group"
+          className="fixed bottom-24 right-6 z-50 flex items-center gap-3 group"
         >
           {/* Label hover */}
           <span className="hidden md:block font-mono text-[10px] uppercase tracking-widest text-paper bg-ink-2 border border-white/[0.08] px-3 py-2 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none whitespace-nowrap">
@@ -39,7 +39,7 @@ export function WhatsAppButton() {
 
           {/* Botão */}
           <div className="relative w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_4px_24px_rgb(37_211_102_/_0.35)]">
-            {/* Pulse — CSS puro, sem GSAP */}
+            {/* Pulse, CSS puro, sem GSAP */}
             <span
               className="absolute inset-0 rounded-full bg-[#25D366]"
               style={{ animation: 'wa-pulse 2.2s ease-out infinite' }}

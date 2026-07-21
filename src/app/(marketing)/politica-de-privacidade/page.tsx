@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { alternates } from '@/config/i18n';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidade',
-  description: 'Como a Arvex Agency coleta, usa e protege seus dados pessoais conforme a LGPD.',
+  description: 'Como a Vraxen coleta, usa e protege seus dados pessoais conforme a LGPD.',
+  alternates: alternates('/politica-de-privacidade'),
 };
 
 const LAST_UPDATE = '13 de junho de 2026';
-const CONTACT_EMAIL = 'arvexagency@outlook.com';
-const COMPANY = 'Arvex Agency';
+const CONTACT_EMAIL = 'vraxen.support@gmail.com';
+const COMPANY = 'Vraxen';
 const CITY = 'Boa Vista, Roraima, Brasil';
 
 export default function PoliticaPrivacidadePage() {
@@ -33,14 +35,14 @@ export default function PoliticaPrivacidadePage() {
             <div>
               <p className="font-sans text-paper-dim leading-relaxed" style={{ fontSize: 'var(--fs-lead)' }}>
                 A <strong className="text-paper">{COMPANY}</strong> respeita a sua privacidade. Esta política explica de forma direta quais dados coletamos quando você usa nosso site, para que usamos, e quais são os seus direitos como titular de dados, conforme a{' '}
-                <strong className="text-paper">Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>.
+                <strong className="text-paper">Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018)</strong>.
               </p>
             </div>
 
             <Block title="1. Quem somos">
               <p>
-                <strong className="text-paper">{COMPANY}</strong> — studio de tecnologia e criação digital, com sede em {CITY}.
-                Responsável pelo tratamento de dados: equipe da Arvex Agency.
+                <strong className="text-paper">{COMPANY}</strong>, studio de tecnologia e criação digital, com sede em {CITY}.
+                Responsável pelo tratamento de dados: equipe da Vraxen.
                 Contato para assuntos de privacidade: <a href={`mailto:${CONTACT_EMAIL}`} className="text-paper hover:text-red transition-colors underline underline-offset-2">{CONTACT_EMAIL}</a>
               </p>
             </Block>
@@ -75,8 +77,8 @@ export default function PoliticaPrivacidadePage() {
             <Block title="4. Base legal (LGPD)">
               <p>O tratamento dos seus dados é baseado em:</p>
               <ul>
-                <li><strong className="text-paper">Consentimento</strong> (art. 7º, I) — você marca explicitamente a caixa de concordância antes de enviar o formulário</li>
-                <li><strong className="text-paper">Execução de contrato</strong> (art. 7º, V) — quando iniciamos um projeto, o tratamento é necessário para cumprir o serviço contratado</li>
+                <li><strong className="text-paper">Consentimento</strong> (art. 7º, I), você marca explicitamente a caixa de concordância antes de enviar o formulário</li>
+                <li><strong className="text-paper">Execução de contrato</strong> (art. 7º, V), quando iniciamos um projeto, o tratamento é necessário para cumprir o serviço contratado</li>
               </ul>
             </Block>
 
@@ -92,17 +94,17 @@ export default function PoliticaPrivacidadePage() {
             <Block title="6. Seus direitos (LGPD, art. 18)">
               <p>Como titular de dados, você tem direito a:</p>
               <ul>
-                <li><strong className="text-paper">Confirmação</strong> — saber se tratamos seus dados</li>
-                <li><strong className="text-paper">Acesso</strong> — receber uma cópia dos dados que temos sobre você</li>
-                <li><strong className="text-paper">Correção</strong> — atualizar dados incompletos ou incorretos</li>
-                <li><strong className="text-paper">Eliminação</strong> — solicitar a exclusão dos seus dados</li>
-                <li><strong className="text-paper">Revogação do consentimento</strong> — retirar a autorização a qualquer momento</li>
-                <li><strong className="text-paper">Portabilidade</strong> — receber seus dados em formato estruturado</li>
+                <li><strong className="text-paper">Confirmação</strong>, saber se tratamos seus dados</li>
+                <li><strong className="text-paper">Acesso</strong>, receber uma cópia dos dados que temos sobre você</li>
+                <li><strong className="text-paper">Correção</strong>, atualizar dados incompletos ou incorretos</li>
+                <li><strong className="text-paper">Eliminação</strong>, solicitar a exclusão dos seus dados</li>
+                <li><strong className="text-paper">Revogação do consentimento</strong>, retirar a autorização a qualquer momento</li>
+                <li><strong className="text-paper">Portabilidade</strong>, receber seus dados em formato estruturado</li>
               </ul>
               <p className="mt-4">
                 Para exercer qualquer desses direitos, envie um email para{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="text-paper hover:text-red transition-colors underline underline-offset-2">{CONTACT_EMAIL}</a>{' '}
-                com o assunto <em className="text-paper">&ldquo;LGPD — [seu pedido]&rdquo;</em>. Respondemos em até 15 dias úteis.
+                com o assunto <em className="text-paper">&ldquo;LGPD, [seu pedido]&rdquo;</em>. Respondemos em até 15 dias úteis.
               </p>
             </Block>
 

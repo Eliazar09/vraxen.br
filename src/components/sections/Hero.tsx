@@ -6,8 +6,11 @@ import dynamic from 'next/dynamic';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { MagneticLink } from '@/components/primitives/MagneticLink';
+import { waLink } from '@/config/site';
 
-// Carrega WebGL só em telas >= 768px — em mobile consome bateria e pode falhar
+const HERO_WA_TEXT = 'Olá! Vim pelo site da Vraxen e quero um orçamento para o meu projeto.';
+
+// Carrega WebGL só em telas >= 768px, em mobile consome bateria e pode falhar
 const isMobileDevice = () =>
   typeof window !== 'undefined' && window.innerWidth < 768;
 
@@ -60,10 +63,10 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 80% 60% at 50% 100%, rgb(197 39 50 / 0.18) 0%, transparent 70%), radial-gradient(ellipse 100% 80% at 50% -10%, rgb(197 39 50 / 0.08) 0%, transparent 60%)',
+              'radial-gradient(ellipse 80% 60% at 50% 100%, rgb(197 5 5 / 0.18) 0%, transparent 70%), radial-gradient(ellipse 100% 80% at 50% -10%, rgb(197 5 5 / 0.08) 0%, transparent 60%)',
           }}
         />
-        {/* LineWaves WebGL — carrega apenas em desktop via dynamic import */}
+        {/* LineWaves WebGL, carrega apenas em desktop via dynamic import */}
         <LineWaves
           speed={0.3}
           innerLineCount={32}
@@ -102,7 +105,7 @@ export function Hero() {
               word="SITES"
               delay={0.2}
               className="font-display font-extrabold"
-              style={{ color: '#e63946' }}
+              style={{ color: '#EF0606' }}
             />
           </div>
 
@@ -115,7 +118,7 @@ export function Hero() {
               word="AUTOMAÇÃO"
               delay={0.3}
               className="font-display font-light"
-              style={{ color: '#f5f3ee' }}
+              style={{ color: '#EFEEE8' }}
             />
           </div>
 
@@ -130,7 +133,7 @@ export function Hero() {
               className="font-mono font-medium"
               style={{
                 color: 'transparent',
-                WebkitTextStroke: '2px rgb(245 243 238 / 0.55)',
+                WebkitTextStroke: '2px rgb(239 238 232 / 0.55)',
                 letterSpacing: '0.04em',
               }}
             />
@@ -146,7 +149,7 @@ export function Hero() {
               word="vendem."
               delay={0.58}
               className="font-display font-extrabold"
-              style={{ color: '#e63946' }}
+              style={{ color: '#EF0606' }}
             />
           </div>
         </h1>
@@ -178,7 +181,7 @@ export function Hero() {
           style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.3rem)' }}
         >
           Sites profissionais, automação inteligente e sistemas web
-          entregados com padrão premium em Boa Vista — RR.
+          entregados com padrão premium em Boa Vista, RR.
         </motion.p>
 
         {/* CTAs */}
@@ -189,27 +192,31 @@ export function Hero() {
           className="flex flex-col sm:flex-row items-center gap-4"
         >
           <MagneticLink>
-            <Link
-              href="/contato"
+            <a
+              href={waLink(HERO_WA_TEXT)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Quero meu orçamento pelo WhatsApp"
               className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest bg-red text-paper px-12 py-5 hover:bg-red-deep transition-colors duration-300 active:scale-[0.98]"
-              style={{ boxShadow: '0 0 48px rgb(230 57 70 / 0.35), 0 4px 24px rgb(0 0 0 / 0.4)' }}
-              data-cursor-label="agendar"
+              style={{ boxShadow: '0 0 48px rgb(239 6 6 / 0.35), 0 4px 24px rgb(0 0 0 / 0.4)' }}
+              data-cursor-label="orçamento"
             >
-              Agendar conversa
+              Quero meu orçamento
               <ArrowRight size={15} />
-            </Link>
+            </a>
           </MagneticLink>
 
           <Link
-            href="/projetos"
+            href="/contato"
+            aria-label="Falar pelo formulário de contato"
             className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-paper-soft hover:text-paper transition-colors duration-300"
           >
-            Ver projetos
+            Falar pelo formulário
             <span className="block w-0 h-px bg-paper group-hover:w-8 transition-all duration-500" />
           </Link>
         </motion.div>
 
-        {/* Prova social — números */}
+        {/* Prova social, números */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

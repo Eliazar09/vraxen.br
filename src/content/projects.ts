@@ -71,14 +71,14 @@ export const projects: Project[] = [
   {
     slug: 'somos-green-life',
     title: 'Somos Green Life',
-    client: 'Jennifer — GreenLife',
+    client: 'Jennifer, GreenLife',
     category: 'Site + Sistema Web',
     year: '2025',
     cover: '/projects/somos-green-life.png',
     url: 'https://somosgreenlife.vercel.app/',
     tags: ['Next.js', 'Supabase', 'Espanhol', 'Painel Admin'],
     summary:
-      'Loja online de suplementos naturais em espanhol com catálogo, kits de distribuição e painel admin completo — produtos, vendas, clientes, estoque, financeiro e agenda.',
+      'Loja online de suplementos naturais em espanhol com catálogo, kits de distribuição e painel admin completo, produtos, vendas, clientes, estoque, financeiro e agenda.',
     result: '+1.000 clientes ativos',
     aspectRatio: '16/10',
   },
@@ -98,7 +98,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'rafael-mota-toyota',
-    title: 'Rafael Mota — Toyota',
+    title: 'Rafael Mota, Toyota',
     client: 'Rafael Mota',
     category: 'Site + Sistema Web',
     year: '2026',
@@ -106,21 +106,21 @@ export const projects: Project[] = [
     url: 'https://rafaelmota.vercel.app/',
     tags: ['Next.js', 'Supabase', 'Framer Motion', 'Tailwind CSS'],
     summary:
-      'Vitrine digital para consultor Toyota em Roraima — estoque de carros com filtros avançados, carrossel 3D, página individual por veículo e painel admin com dashboard de vendas e comissões.',
+      'Vitrine digital para consultor Toyota em Roraima, estoque de carros com filtros avançados, carrossel 3D, página individual por veículo e painel admin com dashboard de vendas e comissões.',
     result: 'Vendas online em Roraima',
     aspectRatio: '16/10',
   },
   {
     slug: 'automacao-prospeccao',
     title: 'Prospecção via WhatsApp',
-    client: 'Arvex — Portfólio',
+    client: 'Vraxen, Portfólio',
     category: 'Automação',
     year: '2025',
     cover: '/projects/automacao-prospeccao.png',
     url: '/projetos/automacao-prospeccao',
     tags: ['n8n', 'WhatsApp API', 'Google Maps', 'Workflow'],
     summary:
-      'Fluxo n8n que busca empresas no Google Maps, valida WhatsApp ativo e envia a primeira mensagem de prospecção automaticamente — tudo sem intervenção humana.',
+      'Fluxo n8n que busca empresas no Google Maps, valida WhatsApp ativo e envia a primeira mensagem de prospecção automaticamente, tudo sem intervenção humana.',
     result: 'Centenas de leads/dia',
     aspectRatio: '16/10',
     downloads: [

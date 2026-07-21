@@ -81,8 +81,8 @@ export function Cursor() {
             width: isHovering ? 56 : 32,
             height: isHovering ? 56 : 32,
             borderColor: isHovering
-              ? 'rgb(230 57 70 / 0.8)'
-              : 'rgb(245 243 238 / 0.4)',
+              ? 'rgb(239 6 6 / 0.8)'
+              : 'rgb(239 238 232 / 0.4)',
           }}
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >

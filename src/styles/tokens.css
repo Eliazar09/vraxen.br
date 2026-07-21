@@ -3,14 +3,18 @@
   --ink:        8 8 9;
   --ink-2:      16 16 18;
   --ink-3:      24 24 27;
-  --paper:      245 243 238;
-  --paper-dim:  215 213 206;
-  --paper-soft: 168 165 158;
+  --paper:      239 238 232;
+  --paper-dim:  210 208 200;
+  --paper-soft: 162 160 152;
 
-  /* ── Acento único — vermelho cirúrgico ──── */
-  --red:        230 57 70;
-  --red-deep:   197 39 50;
-  --red-glow:   230 57 70;
+  /* ── Acento único, vermelho sinal (#EF0606) ──── */
+  --red:        239 6 6;
+  --red-deep:   197 5 5;
+  --red-glow:   239 6 6;
+
+  /* ── Vinotinto (vinho profundo, acento secundário) ── */
+  --wine:       92 12 26;
+  --wine-soft:  122 18 34;
 
   /* ── Estados ──────────────────────────────── */
   --success:    132 169 140;

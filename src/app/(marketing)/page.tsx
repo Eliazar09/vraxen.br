@@ -1,20 +1,26 @@
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
-import { Hero } from '@/components/sections/Hero';
+// Hero anterior preservado em '@/components/sections/Hero'.
+// Para reverter: troque HeroVideo por Hero (import e uso abaixo).
+import { HeroVideo } from '@/components/sections/HeroVideo';
+import { SistemasShowcase } from '@/components/sections/SistemasShowcase';
 import { faq } from '@/content/faq';
+import { waLink } from '@/config/site';
 import { ServicesRibbon } from '@/components/sections/ServicesRibbon';
 import { Manifesto } from '@/components/sections/Manifesto';
 import { ServicesFlow } from '@/components/sections/ServicesFlow';
 import { ProjectsGrid } from '@/components/sections/ProjectsGrid';
 import { LogoStrip } from '@/components/sections/LogoStrip';
 
-// Lazy — carregam só quando chegam na viewport
+// Lazy, carregam só quando chegam na viewport
 const BenefitsSection   = dynamic(() => import('@/components/sections/BenefitsSection').then(m => ({ default: m.BenefitsSection })));
 const StackSection      = dynamic(() => import('@/components/sections/StackSection').then(m => ({ default: m.StackSection })));
 const ComparisonSection = dynamic(() => import('@/components/sections/ComparisonSection').then(m => ({ default: m.ComparisonSection })));
 const PricingSection    = dynamic(() => import('@/components/sections/PricingSection').then(m => ({ default: m.PricingSection })));
 const Process           = dynamic(() => import('@/components/sections/Process').then(m => ({ default: m.Process })));
+const Cases             = dynamic(() => import('@/components/sections/Cases').then(m => ({ default: m.Cases })));
 const Testimonials      = dynamic(() => import('@/components/sections/Testimonials').then(m => ({ default: m.Testimonials })));
+const CareersTeaser     = dynamic(() => import('@/components/sections/CareersTeaser').then(m => ({ default: m.CareersTeaser })));
 const SocialConnect     = dynamic(() => import('@/components/sections/SocialConnect').then(m => ({ default: m.SocialConnect })));
 const FAQ               = dynamic(() => import('@/components/sections/FAQ').then(m => ({ default: m.FAQ })));
 const CTAFinal          = dynamic(() => import('@/components/sections/CTAFinal').then(m => ({ default: m.CTAFinal })));
@@ -36,7 +42,7 @@ const InfiniteGallery = dynamic(
 
 
 export const metadata: Metadata = {
-  title: 'Arvex Agency — Sites, Sistemas e Automação',
+  title: 'Vraxen | Sites, Sistemas e Automação',
   description:
     'Creative studio de tecnologia em Boa Vista–RR. Sites em 1–5 dias, sistemas web e automação WhatsApp sob medida.',
 };
@@ -65,11 +71,12 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Hero />
+      <HeroVideo />
+      <SistemasShowcase />
       <LogoStrip />
       <ServicesRibbon />
 
-      {/* DisplayCards — serviços em destaque */}
+      {/* DisplayCards, serviços em destaque */}
       <section className="section border-b border-white/[0.06] overflow-hidden">
         <div className="container">
           <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
@@ -85,13 +92,13 @@ export default function HomePage() {
                 <span style={{ color: 'rgb(var(--red))' }}>Um studio.</span>
               </h2>
               <p className="font-sans text-paper-dim leading-relaxed" style={{ fontSize: 'var(--fs-lead)' }}>
-                Sites do zero, automação WhatsApp e sistemas web — tudo sob medida, entregue com velocidade e sem enrolação.
+                Sites do zero, automação WhatsApp e sistemas web, tudo sob medida, entregue com velocidade e sem enrolação.
               </p>
               <div className="flex flex-col gap-3 mt-8">
                 {[
-                  { num: '01', label: 'Landing Page · R$ 680'           },
-                  { num: '02', label: 'Site Institucional · R$ 1.200'   },
-                  { num: '03', label: 'Site + Dashboard · R$ 1.680'     },
+                  { num: '01', label: 'Sites & Landing Pages sob medida' },
+                  { num: '02', label: 'Sistemas web, ERPs & dashboards' },
+                  { num: '03', label: 'Automação de WhatsApp & processos' },
                 ].map((item) => (
                   <div key={item.num} className="flex items-center gap-3">
                     <span className="font-mono text-[10px] text-red/60 w-6 shrink-0">{item.num}</span>
@@ -99,6 +106,15 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
+              <a
+                href={waLink('Olá! Quero falar com um especialista da Vraxen sobre o meu projeto.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Falar com um especialista pelo WhatsApp"
+                className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest bg-red text-paper px-8 py-4 mt-10 hover:bg-red-deep transition-colors duration-300 active:scale-[0.98]"
+              >
+                Falar com um especialista →
+              </a>
             </div>
 
             {/* Cards empilhados */}
@@ -112,7 +128,7 @@ export default function HomePage() {
 
       <Manifesto />
 
-      {/* CircularRevealHeading — hover para ver projetos (hidden on mobile) */}
+      {/* CircularRevealHeading, hover para ver projetos (hidden on mobile) */}
       <section className="hidden md:block section border-b border-white/[0.06]" aria-label="Serviços em destaque">
         <div className="container">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
@@ -138,7 +154,7 @@ export default function HomePage() {
                   items={CRH_ITEMS}
                   centerText={
                     <div className="text-center">
-                      <p className="font-display font-extrabold text-4xl text-paper tracking-tight">ARVEX</p>
+                      <p className="wordmark font-display font-extrabold text-4xl text-paper tracking-tight lowercase">vraxen<span className="text-red">.</span></p>
                       <p className="font-mono text-[9px] text-paper-soft/50 uppercase tracking-[0.2em] mt-1">creative studio</p>
                     </div>
                   }
@@ -152,7 +168,7 @@ export default function HomePage() {
       <ServicesFlow />
       <ProjectsGrid />
 
-      {/* Galeria 3D — visual imersivo dos projetos */}
+      {/* Galeria 3D, visual imersivo dos projetos */}
       <section className="relative border-b border-white/[0.06] overflow-hidden bg-ink" aria-label="Galeria de projetos">
         <div className="container pt-16 pb-4">
           <p className="section-label mb-3">GALERIA</p>
@@ -193,7 +209,9 @@ export default function HomePage() {
       <ComparisonSection />
       <PricingSection />
       <Process />
+      <Cases />
       <Testimonials />
+      <CareersTeaser />
       <SocialConnect />
       <FAQ />
       <CTAFinal />

@@ -7,6 +7,7 @@ import { MagneticLink } from '@/components/primitives/MagneticLink';
 import { ProjectCard } from '@/components/primitives/ProjectCard';
 import { projects } from '@/content/projects';
 import type { Service } from '@/content/services';
+import { waLink, SITE } from '@/config/site';
 
 interface ServicePageTemplateProps {
   service: Service;
@@ -17,8 +18,38 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
     .filter((p) => p.category === 'Sites')
     .slice(0, 2);
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: service.title,
+        serviceType: service.title,
+        description: service.summary,
+        provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+        areaServed: [
+          { '@type': 'Country', name: 'Brasil' },
+          { '@type': 'GeoShape', name: 'Internacional' },
+        ],
+        url: `${SITE.url}/servicos/${service.slug}`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Serviços', item: `${SITE.url}/servicos` },
+          { '@type': 'ListItem', position: 3, name: service.title, item: `${SITE.url}/servicos/${service.slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       {/* Hero */}
       <section className="min-h-[55vh] flex items-end border-b border-white/[0.06]">
         <div className="container pb-16 pt-[120px]">
@@ -136,8 +167,11 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                     ))}
                   </ul>
 
-                  <Link
-                    href="/contato"
+                  <a
+                    href={waLink(`Olá! Tenho interesse no serviço de ${service.title} (${pkg.name}). Podem me passar um orçamento?`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Solicitar orçamento de ${service.title}, ${pkg.name}`}
                     className={`font-mono text-xs uppercase tracking-widest px-6 py-3 text-center transition-all duration-300 ${
                       pkg.highlighted
                         ? 'bg-red text-paper hover:bg-red-deep'
@@ -145,7 +179,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                     }`}
                   >
                     Solicitar →
-                  </Link>
+                  </a>
                 </div>
               </Reveal>
             ))}
@@ -153,7 +187,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </div>
       </section>
 
-      {/* Cases relacionados — apenas em Sites */}
+      {/* Cases relacionados, apenas em Sites */}
       {service.slug === 'sites' && related.length > 0 && (
         <section className="section border-b border-white/[0.06]">
           <div className="container">
@@ -192,14 +226,26 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <MagneticLink>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <MagneticLink>
+                <a
+                  href={waLink(`Olá! Quero falar com um especialista sobre ${service.title}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Falar com um especialista sobre ${service.title}`}
+                  className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest bg-red text-paper px-8 py-4 hover:bg-red-deep transition-colors"
+                >
+                  Falar com um especialista <ArrowRight size={14} />
+                </a>
+              </MagneticLink>
               <Link
                 href="/contato"
-                className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest bg-red text-paper px-8 py-4 hover:bg-red-deep transition-colors"
+                aria-label="Falar pelo formulário de contato"
+                className="font-mono text-xs uppercase tracking-widest text-paper-soft/60 hover:text-paper transition-colors"
               >
-                Agendar conversa <ArrowRight size={14} />
+                Ou preencher o formulário →
               </Link>
-            </MagneticLink>
+            </div>
           </Reveal>
         </div>
       </section>

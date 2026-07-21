@@ -30,7 +30,7 @@ export function ProjectCard({ project, className, priority }: ProjectCardProps) 
       <div className={cn('relative overflow-hidden', aspectMap[project.aspectRatio])}>
         <Image
           src={project.cover}
-          alt={`${project.title} — projeto desenvolvido pela Arvex Agency, Boa Vista RR`}
+          alt={`${project.title}, projeto desenvolvido pela Vraxen, Boa Vista RR`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
           className="object-cover transition-all duration-700 group-hover:scale-[1.03] group-hover:saturate-[1.1]"

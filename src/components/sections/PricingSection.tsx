@@ -1,67 +1,60 @@
 'use client';
 
 import { useRef } from 'react';
-import Link from 'next/link';
 import { motion, useInView } from 'motion/react';
-import NumberFlow from '@number-flow/react';
 import { CheckCheck, Wrench, Zap, LayoutDashboard } from 'lucide-react';
+import { waLink } from '@/config/site';
 
 const plans = [
   {
     id: 'landing-page',
     name: 'Landing Page',
     tagline: 'Uma página única e objetiva para apresentar seu negócio e captar clientes.',
-    price: 680,
-    period: '/projeto',
-    extra: 'manutenção R$150/mês',
     cta: 'Quero minha landing page',
+    waText: 'Olá! Tenho interesse em uma Landing Page. Podem me passar um orçamento?',
     popular: false,
     Icon: Wrench,
     features: [
       '1 página completa (do zero)',
       'Design responsivo mobile + desktop',
       'Formulário ou botão de WhatsApp',
-      '1 mês de manutenção grátis incluso',
-      'Garantia de 30 dias para corrigir erros',
+      'Otimização de SEO e performance',
+      'Testes de segurança inclusos',
       'Suporte via WhatsApp',
     ],
   },
   {
     id: 'site-institucional',
     name: 'Site Institucional',
-    tagline: 'Site com múltiplas páginas — home, sobre, serviços, contato e mais.',
-    price: 1200,
-    period: '/projeto',
-    extra: 'manutenção R$150/mês',
+    tagline: 'Site com múltiplas páginas, home, sobre, serviços, contato e mais.',
     cta: 'Quero meu site',
+    waText: 'Olá! Tenho interesse em um Site Institucional. Podem me passar um orçamento?',
     popular: true,
     Icon: Zap,
     features: [
       'Múltiplas páginas (home, sobre, serviços…)',
       'Design responsivo mobile + desktop',
       'Blog ou seção de novidades',
-      '1 mês de manutenção grátis incluso',
-      'Garantia de 30 dias para corrigir erros',
-      'Suporte via WhatsApp',
+      'Otimização de SEO e performance',
+      'Testes de segurança inclusos',
+      'Plano de manutenção mensal opcional',
     ],
   },
   {
     id: 'site-dashboard',
-    name: 'Site + Dashboard',
-    tagline: 'Site institucional com painel para gerir produtos, estoque e cadastros.',
-    price: 1680,
-    period: '/projeto',
-    extra: 'manutenção R$250/mês',
+    name: 'Sistema + Dashboard',
+    tagline: 'Sistema web sob medida com painel para gerir produtos, estoque, vendas e cadastros.',
     cta: 'Quero o completo',
+    waText: 'Olá! Tenho interesse em um Sistema Web com Dashboard. Podem me passar um orçamento?',
     popular: false,
     Icon: LayoutDashboard,
     features: [
-      'Tudo do Site Institucional',
-      'Painel admin para gerir produtos',
+      'ERP / painel administrativo sob medida',
       'Cadastro, edição e remoção de itens',
-      'Controle de estoque e anotações',
-      'Banco de dados seguro incluso',
-      'Garantia de 30 dias para corrigir erros',
+      'Controle de estoque, vendas e clientes',
+      'Relatórios e banco de dados seguro',
+      'Integrações (pagamentos, WhatsApp, APIs)',
+      'Testes de segurança inclusos',
     ],
   },
 ];
@@ -90,7 +83,7 @@ function PlanCard({ plan, index }: { plan: typeof plans[0]; index: number }) {
       {/* Popular badge */}
       {plan.popular && (
         <span className="absolute -top-[13px] left-6 font-mono text-[9px] uppercase tracking-[0.18em] bg-red text-paper px-3 py-1">
-          Mais popular
+          Mais procurado
         </span>
       )}
 
@@ -107,38 +100,29 @@ function PlanCard({ plan, index }: { plan: typeof plans[0]; index: number }) {
           </span>
         </div>
 
-        {/* Price */}
+        {/* Orçamento sob medida (sem valor) */}
         <div className="mb-1">
-          <div className="flex items-baseline gap-1">
-            <span className="font-mono text-sm text-paper-soft/45 leading-none">R$</span>
-            <span
-              className="font-display font-extrabold text-paper leading-none"
-              style={{ fontSize: 'clamp(3rem, 5vw, 4rem)' }}
-            >
-              <NumberFlow
-                value={plan.price}
-                locales="pt-BR"
-                format={{ useGrouping: true }}
-              />
-            </span>
-          </div>
-            <span className="font-mono text-xs text-paper-soft/40 tracking-widest">
-            {plan.period}
+          <span
+            className="font-display font-extrabold text-paper leading-none block"
+            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
+          >
+            Sob medida
           </span>
-          {'extra' in plan && (
-            <p className="font-mono text-[9px] uppercase tracking-widest text-paper-soft/30 mt-1">
-              {(plan as typeof plans[0]).extra}
-            </p>
-          )}
+          <p className="font-mono text-[10px] uppercase tracking-widest text-paper-soft/40 mt-2">
+            Orçamento personalizado
+          </p>
         </div>
 
         <p className="font-sans text-sm text-paper-dim leading-relaxed mt-4 mb-8">
           {plan.tagline}
         </p>
 
-        {/* CTA */}
-        <Link
-          href="/contato"
+        {/* CTA, WhatsApp */}
+        <a
+          href={waLink(plan.waText)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={plan.cta}
           className={`w-full flex items-center justify-center font-mono text-[11px] uppercase tracking-widest py-4 mb-8 transition-colors duration-250 ${
             plan.popular
               ? 'bg-red text-paper hover:bg-red-deep'
@@ -146,12 +130,12 @@ function PlanCard({ plan, index }: { plan: typeof plans[0]; index: number }) {
           }`}
           style={
             plan.popular
-              ? { boxShadow: '0 0 40px rgb(230 57 70 / 0.22)' }
+              ? { boxShadow: '0 0 40px rgb(239 6 6 / 0.22)' }
               : undefined
           }
         >
           {plan.cta}
-        </Link>
+        </a>
 
         {/* Feature list */}
         <div className="border-t border-white/[0.06] pt-7">
@@ -184,7 +168,7 @@ export function PricingSection() {
   const inView = useInView(headRef, { once: true, margin: '-10% 0px' });
 
   return (
-    <section className="section border-b border-white/[0.06]" aria-label="Preços">
+    <section className="section border-b border-white/[0.06]" aria-label="Orçamento">
       <div className="container">
 
         {/* Header */}
@@ -199,7 +183,7 @@ export function PricingSection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
             >
-              05 / PREÇOS
+              05 / ORÇAMENTO
             </motion.p>
           </div>
           <div className="md:col-span-9">
@@ -210,22 +194,24 @@ export function PricingSection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              Investimento claro,<br />
-              <span style={{ color: 'rgb(var(--red))' }}>resultado mensurável.</span>
+              Cada projeto é único.<br />
+              <span style={{ color: 'rgb(var(--red))' }}>O orçamento também.</span>
             </motion.h2>
             <motion.p
-              className="font-sans text-paper-dim mt-5 max-w-[50ch]"
+              className="font-sans text-paper-dim mt-5 max-w-[52ch]"
               style={{ fontSize: 'var(--fs-lead)' }}
               initial={{ opacity: 0, y: 14 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.22 }}
             >
-              Sem surpresas. Preços fixos, escopo claro e entrega garantida.
+              Nada de tabela genérica. Definimos o escopo com você e montamos um orçamento
+              sob medida, de acordo com a sua necessidade. Fale com a gente e receba uma
+              proposta personalizada, sem compromisso.
             </motion.p>
           </div>
         </div>
 
-        {/* Cards — separados por linha fina */}
+        {/* Cards, separados por linha fina */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.05]">
           {plans.map((plan, i) => (
             <PlanCard key={plan.id} plan={plan} index={i} />
@@ -247,27 +233,25 @@ export function PricingSection() {
               Garantia de satisfação
             </p>
             <p className="font-sans text-sm text-paper-dim leading-relaxed">
-              30 dias de garantia após a entrega — qualquer erro no site a gente resolve sem custo.
+              Garantia após a entrega, qualquer erro no site a gente resolve sem custo.
               Trabalhamos até você ficar 100% satisfeito.
             </p>
           </div>
           <div className="shrink-0 text-right hidden sm:block">
             <span className="font-display font-extrabold text-3xl text-red leading-none">100%</span>
-            <p className="font-mono text-[9px] uppercase tracking-widest text-paper-soft/40 mt-1">reembolso</p>
+            <p className="font-mono text-[9px] uppercase tracking-widest text-paper-soft/40 mt-1">satisfação</p>
           </div>
         </motion.div>
 
-        {/* Urgência + rodapé */}
+        {/* Rodapé */}
         <motion.div
           className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6"
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.8, duration: 0.6 }}
         >
-          <div className="flex items-center gap-2">
-          </div>
-          <p className="font-mono text-[10px] text-paper-soft/25 tracking-wide text-center sm:text-right">
-            Sistemas Web & Automação sob consulta · Sem domínio incluso · 50% entrada + 50% na entrega
+          <p className="font-mono text-[10px] text-paper-soft/25 tracking-wide text-center sm:text-right w-full">
+            Sites · Sistemas web · Automações · Segurança · Manutenção mensal, tudo orçado sob medida
           </p>
         </motion.div>
 

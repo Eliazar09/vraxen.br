@@ -1,0 +1,114 @@
+{
+  "locale": "pt-BR",
+  "brand": {
+    "name": "Vraxen",
+    "tagline": "Creative studio de tecnologia. Sites, sistemas e automação que geram resultado.",
+    "positioning": "Empresa brasileira de desenvolvimento web, sistemas sob medida e automação, sediada em Boa Vista, Roraima. Atende clientes em todo o Brasil e no exterior, de forma remota, em português, espanhol e inglês.",
+    "location": "Boa Vista, Roraima, Brasil",
+    "languages": ["Português", "Espanhol", "Inglês"]
+  },
+  "contact": {
+    "whatsapp": "5595981075842",
+    "whatsappBase": "https://wa.me/5595981075842",
+    "email": "vraxen.support@gmail.com",
+    "instagram": "https://www.instagram.com/vraxen/",
+    "form": "/contato",
+    "responseTime": "Resposta em até 24h"
+  },
+  "pricingPolicy": "Boa pergunta! 😊 Aqui a gente não trabalha com tabela de preço, e o motivo é simples: cada projeto é diferente. O valor depende do que você precisa. Me chama no WhatsApp que a gente entende o seu caso e monta um orçamento sob medida, sem compromisso nenhum, combinado?",
+  "services": [
+    {
+      "id": "sites",
+      "name": "Sites",
+      "summary": "Do briefing ao deploy: UX, design, código e performance sob um único teto.",
+      "description": "Criamos qualquer tipo de site, institucional, portfólio, landing page, do zero, sem template. Desenvolvimento em Next.js ou WordPress, com SEO técnico, responsivo e com animações 3D.",
+      "deliverables": ["Site institucional ou landing page", "Design personalizado sem templates", "Next.js ou WordPress", "SEO técnico incluído", "Responsivo mobile e desktop", "Entrega com treinamento"],
+      "averageDeadline": "1 a 5 dias úteis (sites simples); projetos maiores conforme escopo"
+    },
+    {
+      "id": "sistemas",
+      "name": "Sistemas Web sob demanda",
+      "summary": "Sistemas personalizados que resolvem problemas reais do seu negócio.",
+      "description": "ERPs, painéis administrativos, portais internos, e-commerce e dashboards. Sistema de agendamento online, área logada, cadastro e gestão de dados, relatórios.",
+      "deliverables": ["ERP e painel administrativo", "Portal do cliente / área logada", "Cadastro e gestão de dados", "Relatórios e dashboards", "Login seguro", "Documentação e treinamento"],
+      "averageDeadline": "1 a 30 dias, conforme complexidade"
+    },
+    {
+      "id": "automacao",
+      "name": "Automações",
+      "summary": "Automatize atendimento, notificações e processos repetitivos.",
+      "description": "Automação com Python, n8n e Evolution API. Atendimento automático no WhatsApp, confirmação de agendamento, notificações e integrações entre plataformas.",
+      "deliverables": ["Atendimento automático no WhatsApp", "Confirmação e lembrete de agendamentos", "Fluxos n8n / Make", "Integração entre plataformas", "Chatbot", "Documentação do fluxo"],
+      "averageDeadline": "1 a 8 dias, conforme escopo"
+    },
+    {
+      "id": "seguranca",
+      "name": "Segurança",
+      "summary": "Testes de segurança em todos os projetos entregues.",
+      "description": "Todo projeto entregue passa por verificação e testes de segurança antes de ir ao ar.",
+      "deliverables": ["Testes de segurança", "Boas práticas de proteção de dados", "Verificação antes do deploy"],
+      "averageDeadline": "Incluído em cada projeto"
+    },
+    {
+      "id": "manutencao",
+      "name": "Manutenção mensal",
+      "summary": "Planos recorrentes de manutenção e suporte.",
+      "description": "Planos mensais de manutenção e suporte para manter o seu site ou sistema atualizado, seguro e funcionando.",
+      "deliverables": ["Manutenção recorrente", "Suporte técnico", "Atualizações e correções"],
+      "averageDeadline": "Serviço contínuo mensal"
+    }
+  ],
+  "process": [
+    { "step": "01", "title": "Descobrir", "description": "Briefing detalhado, alinhamento de escopo e pesquisa antes de escrever uma linha de código.", "duration": "~ 1 dia" },
+    { "step": "02", "title": "Construir", "description": "Design, desenvolvimento e testes, com acompanhamento em tempo real e aprovação a cada etapa.", "duration": "~ 3 dias" },
+    { "step": "03", "title": "Lançar", "description": "Deploy, verificação de segurança, correção de bugs e pré-visualização para aprovação final.", "duration": "~ 1 dia" }
+  ],
+  "cases": [
+    {
+      "label": "Órgão público",
+      "title": "Portal do colaborador + IA no WhatsApp",
+      "summary": "Portal interno com contracheque digital, login seguro, cofre de senhas criptografado, feed interno e chamados, mais uma IA de atendimento no WhatsApp que faz triagem automática. Resultado: menos trabalho manual do RH, atendimento 24h e informação centralizada."
+    },
+    {
+      "label": "Concessionária Toyota",
+      "title": "Site + ERP sob demanda",
+      "summary": "Site institucional e ERP com painel administrativo construído do zero: gestão de estoque de veículos, controle de vendas, cadastro de clientes, relatórios e acompanhamento de negociações. Resultado: processo de vendas centralizado em uma ferramenta sob medida."
+    },
+    {
+      "label": "E-commerce",
+      "title": "Loja virtual completa",
+      "summary": "Loja virtual com integração de pagamento (Mercado Pago), cálculo de frete e webhooks de confirmação de pedido. Resultado: loja operando com pagamentos e pedidos automatizados."
+    }
+  ],
+  "faq": [
+    { "q": "Qual é o prazo médio de entrega?", "a": "Depende do escopo. Sites simples ficam prontos em poucos dias; sistemas e e-commerce levam mais, conforme a complexidade. Passamos um prazo preciso após o briefing." },
+    { "q": "Atendem clientes fora de Boa Vista ou do Brasil?", "a": "Sim. A maioria dos projetos é 100% online. Atendemos todo o Brasil e o exterior, em português, inglês e espanhol." },
+    { "q": "O código/site fica comigo?", "a": "Sempre. Ao concluir o projeto, você recebe tudo, sem lock-in de plataforma. O código é seu." },
+    { "q": "Como funciona a manutenção?", "a": "Oferecemos planos mensais de manutenção e suporte para manter seu site ou sistema atualizado, seguro e funcionando." },
+    { "q": "Vocês fazem sistema sob medida?", "a": "Sim. ERPs, painéis administrativos, portais, e-commerce e dashboards, tudo construído do zero a partir do que você precisa." },
+    { "q": "Como funciona a automação de WhatsApp?", "a": "Configuramos atendimento automático, triagem, confirmações e fluxos inteligentes no WhatsApp com Python, n8n e Evolution API." },
+    { "q": "Quanto custa um projeto?", "a": "Cada projeto é único e o orçamento é personalizado, de acordo com o escopo. Fale com a gente pelo WhatsApp e receba uma proposta sob medida, sem compromisso." }
+  ],
+  "quickReplies": [
+    { "id": "site", "label": "Quero um site", "response": "Boa escolha! 🙌 A gente cria sites do zero, do jeitinho da sua marca: institucional, landing page, portfólio... tudo com design exclusivo e rápido de carregar. Me conta rapidinho: que tipo de negócio é o seu?" },
+    { "id": "sistema", "label": "Quero um sistema", "response": "Adorei! 💪 Sistema sob medida é a nossa especialidade: ERP, painel administrativo, portal interno, e-commerce... a gente constrói a partir do que VOCÊ precisa. Me conta: qual parte do seu negócio ainda depende de planilha ou papel?" },
+    { "id": "automacao", "label": "Quero automação", "response": "Show! 🤖 Imagina seu WhatsApp respondendo sozinho, agendamentos confirmados sem você mexer um dedo... é isso que a gente faz. O que você mais queria parar de fazer manualmente?" },
+    { "id": "vaga", "label": "Quero trabalhar aí 💼", "response": "Que demais! 🙌 A gente tá procurando vendedor(a) de sistemas pra crescer junto: é remoto e você leva de 25% a 45% do lucro de cada projeto que vender. Sem teto de ganho! Dá uma olhada na vaga completa ou já chama a gente no WhatsApp pra se candidatar." },
+    { "id": "humano", "label": "Falar com humano", "response": "Claro, sem problema! 😊 Ninguém merece falar só com robô, né? Vou te levar direto pro WhatsApp e uma pessoa de verdade do nosso time continua com você por lá." }
+  ],
+  "careers": {
+    "role": "Vendedor(a) de Sistemas e Sistemas Web",
+    "commission": "25% a 45% do lucro por projeto vendido",
+    "model": "Remoto, comissionado, sem teto de ganho",
+    "page": "/vagas",
+    "applyText": "Olá! Vi a vaga de vendedor(a) de sistemas na Vraxen e quero me candidatar. Meu nome é "
+  },
+  "greeting": "Oii! 👋 Que bom te ver por aqui! Eu sou o assistente da Vraxen. Me conta: o que você quer tirar do papel hoje? Um site, um sistema ou uma automação?",
+  "proactiveMessage": "Oi! 👋 Tá procurando um site ou um sistema pro seu negócio? Posso te ajudar a começar, é rapidinho 😊",
+  "leadCapture": {
+    "askName": "Que legal! 😄 Antes de continuar, me diz: como você se chama?",
+    "askContact": "Prazer, {name}! 🙌 Me passa seu WhatsApp ou e-mail pra gente conseguir te responder rapidinho?",
+    "askNeed": "Perfeito! Agora me conta em uma frase o que você tá precisando, do seu jeito mesmo, sem formalidade.",
+    "closing": "Fechou, {name}! 🚀 Já montei um resumo da nossa conversa. É só tocar no botão aqui embaixo que a gente continua no WhatsApp. Nosso time responde em até 24h. Até já!"
+  }
+}

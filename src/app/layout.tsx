@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Fraunces, Manrope, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SITE } from '@/config/site';
+import { alternates } from '@/config/i18n';
 import '@/styles/globals.css';
 
 const fraunces = Fraunces({
@@ -26,88 +27,116 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.arvexagency.online"),
+  metadataBase: new URL("https://www.vraxen.online"),
   title: {
-    default: "Criação de Sites e Automação em Boa Vista RR | Arvex Agency",
-    template: "%s | Arvex Agency",
+    default: "Criação de Sites, Sistemas e Automação | Vraxen",
+    template: "%s | Vraxen",
   },
   description:
-    "Criação de sites profissionais, automação WhatsApp e sistemas web em Boa Vista, Roraima (RR). Projetos modernos entregues em poucos dias.",
+    "Vraxen é uma empresa brasileira de criação de sites, sistemas web sob medida e automação de WhatsApp. Orçamento personalizado, atendimento em todo o Brasil e no exterior.",
   keywords: [
     "criação de sites",
-    "automação WhatsApp",
-    "sistemas web",
-    "Boa Vista RR",
-    "Roraima",
-    "agência de tecnologia",
-    "sites profissionais",
+    "desenvolvimento de sistemas web",
+    "sistema sob medida",
+    "automação de processos",
+    "automação de WhatsApp",
+    "ERP personalizado",
+    "agência de desenvolvimento web",
+    "integração de sistemas",
+    "chatbot com IA",
+    "desenvolvimento web Boa Vista Roraima Brasil",
   ],
-  alternates: {
-    canonical: "/",
-  },
+  alternates: alternates(''),
   openGraph: {
-    title: "Arvex Agency — Sites, Sistemas e Automação",
+    title: "Vraxen | Sites, Sistemas e Automação",
     description:
       "Sites profissionais, automação WhatsApp e sistemas web em Boa Vista RR.",
-    url: "https://www.arvexagency.online",
-    siteName: "Arvex Agency",
+    url: "https://www.vraxen.online",
+    siteName: "Vraxen",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "https://www.arvexagency.online/og",
+        url: "https://www.vraxen.online/og",
         width: 1200,
         height: 630,
-        alt: "Arvex Agency",
+        alt: "Vraxen",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arvex Agency — Sites e Automação",
+    title: "Vraxen | Sites e Automação",
     description:
       "Sites profissionais, automação WhatsApp e sistemas web em Boa Vista RR.",
-    images: ["https://www.arvexagency.online/og"],
+    images: ["https://www.vraxen.online/og"],
   },
 };
 
+const sameAs = [SITE.socials.instagram, SITE.socials.facebook];
+
 const schemaOrg = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: SITE.name,
-  description: 'Studio de tecnologia em Boa Vista, Roraima. Sites profissionais, automação de WhatsApp e sistemas web.',
-  url: SITE.url,
-  telephone: SITE.contact.phone,
-  email: SITE.contact.email,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: SITE.location.city,
-    addressRegion: SITE.location.region,
-    addressCountry: SITE.location.country,
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: SITE.location.lat,
-    longitude: SITE.location.lng,
-  },
-  openingHoursSpecification: [
+  '@graph': [
     {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '18:00',
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      email: SITE.contact.email,
+      description:
+        'Empresa brasileira de desenvolvimento web, sistemas sob medida e automação. Atende clientes em todo o Brasil e no exterior, em português, espanhol e inglês.',
+      knowsLanguage: ['pt-BR', 'es', 'en'],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: SITE.contact.phone,
+        contactType: 'sales',
+        availableLanguage: ['Portuguese', 'Spanish', 'English'],
+      },
+      sameAs,
     },
-  ],
-  priceRange: 'R$250–R$699/mês',
-  currenciesAccepted: 'BRL',
-  paymentAccepted: 'Pix, Cartão, Transferência',
-  areaServed: {
-    '@type': 'Country',
-    name: 'Brasil',
-  },
-  sameAs: [
-    'https://instagram.com/arvexbr',
-    'https://linkedin.com/company/arvexbr',
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE.url}/#localbusiness`,
+      name: SITE.name,
+      description:
+        'Sites profissionais, sistemas web sob medida, automação de WhatsApp, segurança e manutenção mensal.',
+      url: SITE.url,
+      telephone: SITE.contact.phone,
+      email: SITE.contact.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE.location.city,
+        addressRegion: SITE.location.region,
+        addressCountry: SITE.location.country,
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: SITE.location.lat,
+        longitude: SITE.location.lng,
+      },
+      areaServed: [
+        { '@type': 'Country', name: 'Brasil' },
+        { '@type': 'GeoShape', name: 'Internacional' },
+      ],
+      sameAs,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${SITE.url}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE.url}/projetos?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
   ],
 };
 

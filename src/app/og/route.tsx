@@ -6,7 +6,7 @@ export const runtime = 'edge';
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const title = searchParams.get('title') ?? 'Sites, Sistemas e Marcas que Vendem';
-  const subtitle = searchParams.get('subtitle') ?? 'Creative Studio de tecnologia e criação — Boa Vista, BR';
+  const subtitle = searchParams.get('subtitle') ?? 'Creative Studio de tecnologia e criação, Boa Vista, BR';
 
   return new ImageResponse(
     (
@@ -28,11 +28,11 @@ export async function GET(request: NextRequest) {
             style={{
               fontFamily: 'Georgia, serif',
               fontSize: '32px',
-              color: '#F5F3EE',
+              color: '#EFEEE8',
               letterSpacing: '-0.02em',
             }}
           >
-            Arvex<span style={{ color: '#E63946' }}>.</span>
+            vraxen<span style={{ color: '#EF0606' }}>.</span>
           </span>
           <span
             style={{
@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
               fontFamily: 'monospace',
             }}
           >
-            ARV–01 / AGÊNCIA INTEGRADA
+            VRX–01 / AGÊNCIA INTEGRADA
           </span>
         </div>
 
@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
               fontFamily: 'Georgia, serif',
               fontSize: '72px',
               fontWeight: 300,
-              color: '#F5F3EE',
+              color: '#EFEEE8',
               lineHeight: 0.92,
               letterSpacing: '-0.02em',
               margin: 0,
@@ -85,7 +85,7 @@ export async function GET(request: NextRequest) {
           }}
         >
           <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#A8A59E', letterSpacing: '0.08em' }}>
-            arvexagency.online
+            vraxen.online
           </span>
           <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#A8A59E', letterSpacing: '0.08em' }}>
             BOA VISTA, RR · BRASIL
@@ -100,7 +100,7 @@ export async function GET(request: NextRequest) {
             right: 0,
             width: '600px',
             height: '400px',
-            background: 'radial-gradient(ellipse at 100% 100%, rgba(197,39,50,0.12) 0%, transparent 65%)',
+            background: 'radial-gradient(ellipse at 100% 100%, rgba(239,6,6,0.12) 0%, transparent 65%)',
           }}
         />
       </div>

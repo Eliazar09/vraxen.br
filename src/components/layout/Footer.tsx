@@ -10,8 +10,9 @@ const serviceLinks = [
 
 const agencyLinks = [
   { href: '/projetos', label: 'Projetos' },
+  { href: '/sobre', label: 'Sobre' },
+  { href: '/vagas', label: 'Trabalhe conosco' },
   { href: '/contato', label: 'Contato' },
-  { href: '/contato#orcamento', label: 'Solicitar orçamento' },
 ];
 
 const WA_URL = SITE.contact.waBase;
@@ -26,8 +27,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Marca */}
           <div className="lg:col-span-1">
-            <Link href="/" className="font-display text-3xl font-light text-paper block mb-4">
-              Arvex<span className="text-red">.</span>
+            <Link href="/" className="wordmark font-display text-3xl font-light text-paper lowercase block mb-4">
+              vraxen<span className="dot text-red">.</span>
             </Link>
             <p className="font-sans text-sm text-paper-soft leading-relaxed max-w-[28ch]">
               Creative studio de tecnologia. Sites, sistemas e automação que geram resultado.
@@ -83,7 +84,7 @@ export function Footer() {
               <div className="mt-4 flex gap-4">
                 {/* Instagram */}
                 <a
-                  href="https://www.instagram.com/arvexagency/"
+                  href="https://www.instagram.com/vraxen/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
@@ -128,7 +129,7 @@ export function Footer() {
         <div className="border-t border-white/[0.06] pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-6 flex-wrap">
             <span className="font-mono text-xs text-paper-soft/50 uppercase tracking-wider">
-              © {year} Arvex Agency
+              © {year} Vraxen
             </span>
             <LocalClock className="font-mono text-xs text-paper-soft/40 uppercase tracking-wider" />
             <Link
@@ -143,8 +144,16 @@ export function Footer() {
           </span>
         </div>
 
-        {/* Wordmark grande */}
-        <div className="mt-8 overflow-hidden select-none">
+        {/* Wordmark grande sobre brilho vinotinto */}
+        <div className="mt-8 overflow-hidden select-none relative">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-full pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse 70% 90% at 50% 100%, rgb(var(--wine) / 0.25) 0%, transparent 70%)',
+            }}
+          />
           <p
             className="font-display font-light leading-none whitespace-nowrap"
             style={{
@@ -154,7 +163,7 @@ export function Footer() {
             }}
             aria-hidden="true"
           >
-            Arvex Agency
+            vraxen.
           </p>
         </div>
       </div>

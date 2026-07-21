@@ -25,7 +25,7 @@ export function FAQ() {
             </Reveal>
           </div>
 
-          {/* Direita — accordion */}
+          {/* Direita, accordion */}
           <div className="lg:col-span-8">
             <Reveal delay={0.15}>
               <Accordion items={faq} />

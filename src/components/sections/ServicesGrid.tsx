@@ -62,7 +62,7 @@ function ServiceRow({ service, index }: { service: typeof services[0]; index: nu
           >
             {service.deliverables.slice(0, 4).map((d) => (
               <p key={d} className="font-sans text-xs text-paper-soft/45 flex items-start gap-2 py-1 border-b border-white/[0.04]">
-                <span className="text-red/40 shrink-0 mt-px">—</span>
+                <span className="text-red/40 shrink-0 mt-px">-</span>
                 {d}
               </p>
             ))}

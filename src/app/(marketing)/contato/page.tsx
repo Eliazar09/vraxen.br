@@ -3,10 +3,13 @@ import { Mail, MessageSquare, MapPin } from 'lucide-react';
 import { Reveal } from '@/components/primitives/RevealText';
 import { LocalClock } from '@/components/primitives/LocalClock';
 import { ContactForm } from '@/components/sections/ContactForm';
+import { CareersTeaser } from '@/components/sections/CareersTeaser';
+import { alternates } from '@/config/i18n';
 
 export const metadata: Metadata = {
-  title: 'Contato',
-  description: 'Agende uma conversa gratuita com a Arvex BR. Resposta em até 24 horas.',
+  title: 'Contato | Peça seu orçamento',
+  description: 'Fale com a Vraxen e receba um orçamento personalizado, sem compromisso. Sites, sistemas e automação. Resposta em até 24 horas.',
+  alternates: alternates('/contato'),
 };
 
 export default function ContatoPage() {
@@ -36,7 +39,7 @@ export default function ContatoPage() {
                 <h2 className="font-display text-2xl font-light text-paper mb-10">
                   5 passos. Menos de 3 minutos.<br />
                   <span className="text-paper-soft/40" style={{ fontSize: '0.75em' }}>
-                    Respondemos em até 24h — ou agende um Google Meet agora.
+                    Respondemos em até 24h, ou agende um Google Meet agora.
                   </span>
                 </h2>
               </Reveal>
@@ -64,7 +67,7 @@ export default function ContatoPage() {
                   {/* Contatos */}
                   <div className="flex flex-col gap-6">
                     <a
-                      href="mailto:arvexagency@outlook.com"
+                      href="mailto:vraxen.support@gmail.com"
                       className="flex items-center gap-4 group"
                     >
                       <div className="w-10 h-10 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-red/40 transition-colors">
@@ -73,7 +76,7 @@ export default function ContatoPage() {
                       <div>
                         <p className="section-label mb-1">EMAIL</p>
                         <p className="font-sans text-sm text-paper-dim group-hover:text-paper transition-colors">
-                          arvexagency@outlook.com
+                          vraxen.support@gmail.com
                         </p>
                       </div>
                     </a>
@@ -104,7 +107,7 @@ export default function ContatoPage() {
                         <p className="font-sans text-sm text-paper-dim">
                           Boa Vista, Roraima
                           <br />
-                          Brasil — atendimento remoto nacional e LATAM
+                          Brasil, atendimento remoto nacional e LATAM
                         </p>
                       </div>
                     </div>
@@ -122,6 +125,9 @@ export default function ContatoPage() {
           </div>
         </div>
       </section>
+
+      {/* Vaga de vendas */}
+      <CareersTeaser />
     </>
   );
 }

@@ -7,6 +7,7 @@ import { motion, useInView } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { SplitReveal, Reveal } from '@/components/primitives/RevealText';
 import { projects } from '@/content/projects';
+import { waLink } from '@/config/site';
 
 function ProjectRow({ project, index }: { project: typeof projects[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
@@ -92,7 +93,7 @@ function ProjectRow({ project, index }: { project: typeof projects[0]; index: nu
           </motion.div>
         </div>
 
-        {/* Preview image — aparece no hover */}
+        {/* Preview image, aparece no hover */}
         <motion.div
           className="absolute right-16 pointer-events-none z-20 w-[220px] aspect-video overflow-hidden rounded-sm shadow-[0_20px_60px_rgb(0_0_0_/_0.6)]"
           style={{ top: Math.min(Math.max(mouseY - 60, 0), 40) }}
@@ -163,6 +164,22 @@ export function ProjectsGrid() {
           >
             Ver todos os projetos <ArrowUpRight size={12} />
           </Link>
+        </Reveal>
+
+        {/* CTA após os cases */}
+        <Reveal className="mt-14 border-t border-white/[0.06] pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <p className="font-display font-light text-paper leading-tight text-center sm:text-left" style={{ fontSize: 'var(--fs-h3)' }}>
+            Quer um projeto assim<span className="text-red">?</span>
+          </p>
+          <a
+            href={waLink('Olá! Vi os projetos da Vraxen e quero um sistema/site assim. Podem me passar um orçamento?')}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Quero um sistema assim, falar no WhatsApp"
+            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest bg-red text-paper px-8 py-4 hover:bg-red-deep transition-colors duration-300 active:scale-[0.98] shrink-0"
+          >
+            Quero um sistema assim <ArrowUpRight size={14} />
+          </a>
         </Reveal>
       </div>
     </section>

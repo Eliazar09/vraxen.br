@@ -24,10 +24,10 @@ export async function POST(req: NextRequest) {
 
     // ── TODO: Persistência de leads ──────────────────────────────────────────
     // Aguardando escolha do usuário entre:
-    //   A) Google Sheets  — grátis, sem conta extra, familiar
-    //   B) Notion         — grátis (tier), UI bonita, fácil de gerenciar
-    //   C) Airtable       — grátis (tier), melhor para filtrar/ordenar leads
-    //   D) Resend (email) — sem banco de dados, só recebe email com os dados
+    //   A) Google Sheets , grátis, sem conta extra, familiar
+    //   B) Notion        , grátis (tier), UI bonita, fácil de gerenciar
+    //   C) Airtable      , grátis (tier), melhor para filtrar/ordenar leads
+    //   D) Resend (email), sem banco de dados, só recebe email com os dados
     //
     // Implementar aqui após decisão. Exemplo:
     //

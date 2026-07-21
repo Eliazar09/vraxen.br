@@ -29,7 +29,7 @@ export const services: Service[] = [
     tagline: 'Qualquer tipo de site, feito do zero com qualidade.',
     summary: 'Do briefing ao deploy: UX, design, código e performance sob um único teto.',
     description:
-      'Criamos qualquer tipo de site para empresas em Boa Vista, Roraima e em todo o Brasil — institucional, portfólio, landing page. Cada projeto começa do zero, sem template. O resultado: um site rápido, bonito e que representa a sua marca de verdade.',
+      'Criamos qualquer tipo de site para empresas em Boa Vista, Roraima e em todo o Brasil, institucional, portfólio, landing page. Cada projeto começa do zero, sem template. O resultado: um site rápido, bonito e que representa a sua marca de verdade.',
     deliverables: [
       'Site institucional ou landing page',
       'Design personalizado (sem templates)',
@@ -51,7 +51,7 @@ export const services: Service[] = [
     packages: [
       {
         name: 'Landing Page',
-        from: 'R$ 1.500',
+        from: 'Sob medida',
         deadline: '1–5 dias úteis',
         features: [
           '1 página completa',
@@ -63,7 +63,7 @@ export const services: Service[] = [
       },
       {
         name: 'Site Completo',
-        from: 'R$ 3.500',
+        from: 'Sob medida',
         deadline: '1–5 dias úteis',
         features: [
           'Até 6 páginas',
@@ -91,7 +91,7 @@ export const services: Service[] = [
     faq: [
       { q: 'Vocês entregam o código-fonte?', a: 'Sim. Todo o código é seu ao final do projeto, sem amarras ou lock-in de plataforma.' },
       { q: 'Posso atualizar o site sozinho?', a: 'Sim. Configuramos um painel simples onde você edita textos e imagens sem precisar de programador.' },
-      { q: 'O site aparece no Google?', a: 'Sim. SEO técnico básico está incluso em todos os planos — título, descrição, sitemap e velocidade otimizada.' },
+      { q: 'O site aparece no Google?', a: 'Sim. SEO técnico básico está incluso em todos os planos, título, descrição, sitemap e velocidade otimizada.' },
       { q: 'Qual a diferença entre Landing Page e Site Completo?', a: 'Landing Page é uma página única focada em conversão. Site Completo tem múltiplas páginas e um painel de gerenciamento de conteúdo.' },
     ],
   },
@@ -124,7 +124,7 @@ export const services: Service[] = [
     packages: [
       {
         name: 'Simples',
-        from: 'R$ 3.000',
+        from: 'Sob medida',
         deadline: '1–15 dias',
         features: [
           'Sistema de agendamento',
@@ -135,7 +135,7 @@ export const services: Service[] = [
       },
       {
         name: 'Completo',
-        from: 'R$ 7.000',
+        from: 'Sob medida',
         deadline: '1–30 dias',
         features: [
           'Sistema completo customizado',
@@ -193,7 +193,7 @@ export const services: Service[] = [
     packages: [
       {
         name: 'Básico',
-        from: 'R$ 800',
+        from: 'Sob medida',
         deadline: '1–3 dias',
         features: [
           'Mensagem automática no WhatsApp',
@@ -204,7 +204,7 @@ export const services: Service[] = [
       },
       {
         name: 'Completo',
-        from: 'R$ 2.500',
+        from: 'Sob medida',
         deadline: '1–8 dias',
         features: [
           'Chatbot WhatsApp',

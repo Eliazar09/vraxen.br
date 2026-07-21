@@ -3,15 +3,15 @@ import { SplitReveal, Reveal } from '@/components/primitives/RevealText';
 
 type Val = 'yes' | 'no' | 'maybe';
 
-const rows: { label: string; arvex: Val; freelancer: Val; agencia: Val; template: Val }[] = [
-  { label: 'Design exclusivo',         arvex: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'no'    },
-  { label: 'Código limpo e rápido',    arvex: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'no'    },
-  { label: 'Prazo garantido',          arvex: 'yes', freelancer: 'no',    agencia: 'maybe', template: 'yes' },
-  { label: 'Suporte pós-entrega',      arvex: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'no'    },
-  { label: 'Preço acessível',          arvex: 'yes', freelancer: 'yes',   agencia: 'no',  template: 'yes'   },
-  { label: 'SEO técnico incluído',     arvex: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'no'    },
-  { label: 'Mobile-first',             arvex: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'maybe' },
-  { label: 'Automação integrada',      arvex: 'yes', freelancer: 'no',    agencia: 'maybe', template: 'no'  },
+const rows: { label: string; vraxen: Val; freelancer: Val; agencia: Val; template: Val }[] = [
+  { label: 'Design exclusivo',         vraxen: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'no'    },
+  { label: 'Código limpo e rápido',    vraxen: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'no'    },
+  { label: 'Prazo garantido',          vraxen: 'yes', freelancer: 'no',    agencia: 'maybe', template: 'yes' },
+  { label: 'Suporte pós-entrega',      vraxen: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'no'    },
+  { label: 'Preço acessível',          vraxen: 'yes', freelancer: 'yes',   agencia: 'no',  template: 'yes'   },
+  { label: 'SEO técnico incluído',     vraxen: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'no'    },
+  { label: 'Mobile-first',             vraxen: 'yes', freelancer: 'maybe', agencia: 'yes', template: 'maybe' },
+  { label: 'Automação integrada',      vraxen: 'yes', freelancer: 'no',    agencia: 'maybe', template: 'no'  },
 ];
 
 function Icon({ val }: { val: Val }) {
@@ -26,10 +26,10 @@ export function ComparisonSection() {
       <div className="container">
         <div className="mb-16" id="comparison-title">
           <Reveal>
-            <p className="section-label mb-4">POR QUE A ARVEX</p>
+            <p className="section-label mb-4">POR QUE A VRAXEN</p>
           </Reveal>
           <SplitReveal
-            text="Arvex vs."
+            text="Vraxen vs."
             as="h2"
             delay={0.08}
             stagger={0.07}
@@ -51,7 +51,7 @@ export function ComparisonSection() {
             <span>←</span> deslize para ver tudo <span>→</span>
           </p>
           <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
-            <table className="w-full min-w-[600px]" aria-label="Comparação entre Arvex e alternativas">
+            <table className="w-full min-w-[600px]" aria-label="Comparação entre Vraxen e alternativas">
               {/* Header */}
               <thead>
                 <tr className="border-b border-white/[0.06]">
@@ -59,7 +59,7 @@ export function ComparisonSection() {
                     Critério
                   </th>
                   <th className="text-center pb-4 px-4 font-mono text-[10px] uppercase tracking-widest text-red">
-                    Arvex
+                    Vraxen
                   </th>
                   <th className="text-center pb-4 px-4 font-mono text-[10px] uppercase tracking-widest text-paper-soft/40">
                     Freelancer
@@ -81,7 +81,7 @@ export function ComparisonSection() {
                   >
                     <td className="py-4 pr-8 font-sans text-sm text-paper-dim">{row.label}</td>
                     <td className="py-4 px-4 text-center">
-                      <Icon val={row.arvex} />
+                      <Icon val={row.vraxen} />
                     </td>
                     <td className="py-4 px-4 text-center">
                       <Icon val={row.freelancer} />

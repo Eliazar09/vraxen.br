@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 🚀 Automação de Prospecção de Clientes (n8n)\n\nEste fluxo busca empresas de um nicho/cidade, valida quais têm WhatsApp ativo e dispara uma mensagem de primeiro contato — tudo automaticamente.\n\n**O que ele faz, passo a passo:**\n1. Busca empresas no Google Maps (por nicho + cidade)\n2. Limpa e organiza os dados (telefone, site, nota, etc.)\n3. Separa quem JÁ tem site de quem NÃO tem\n4. Valida se o número tem WhatsApp\n5. Envia a primeira mensagem\n6. Espera um tempo aleatório entre envios (anti-bloqueio)\n7. Registra tudo num log\n\n👉 Antes de rodar, preencha os campos marcados com `>>> CONFIGURAR <<<` nos nós.",
+        "content": "## 🚀 Automação de Prospecção de Clientes (n8n)\n\nEste fluxo busca empresas de um nicho/cidade, valida quais têm WhatsApp ativo e dispara uma mensagem de primeiro contato, tudo automaticamente.\n\n**O que ele faz, passo a passo:**\n1. Busca empresas no Google Maps (por nicho + cidade)\n2. Limpa e organiza os dados (telefone, site, nota, etc.)\n3. Separa quem JÁ tem site de quem NÃO tem\n4. Valida se o número tem WhatsApp\n5. Envia a primeira mensagem\n6. Espera um tempo aleatório entre envios (anti-bloqueio)\n7. Registra tudo num log\n\n👉 Antes de rodar, preencha os campos marcados com `>>> CONFIGURAR <<<` nos nós.",
         "height": 460,
         "width": 420,
         "color": 4
@@ -108,7 +108,7 @@
     },
     {
       "parameters": {
-        "content": "### 🧹 Normalizar Dados\n\nLimpa e padroniza os telefones (formato brasileiro), remove duplicados e organiza os campos que vão ser usados depois.\n\nNão precisa mexer aqui — só entender que é aqui que os dados ficam \"prontos pra uso\".",
+        "content": "### 🧹 Normalizar Dados\n\nLimpa e padroniza os telefones (formato brasileiro), remove duplicados e organiza os campos que vão ser usados depois.\n\nNão precisa mexer aqui, só entender que é aqui que os dados ficam \"prontos pra uso\".",
         "height": 230,
         "width": 260,
         "color": 6

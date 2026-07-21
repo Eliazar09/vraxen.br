@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
@@ -31,8 +30,8 @@ function NavLink({
     <Link
       href={href}
       className={cn(
-        'relative flex items-center px-4 py-1.5 font-sans text-[13px] font-medium transition-colors duration-200 whitespace-nowrap rounded-full',
-        isActive ? 'text-paper' : 'text-paper-soft/65 hover:text-paper'
+        'relative flex items-center px-5 py-2 font-sans text-[15px] font-semibold transition-colors duration-200 whitespace-nowrap rounded-full',
+        isActive ? 'text-paper' : 'text-paper/85 hover:text-paper'
       )}
     >
       {isActive && (
@@ -70,27 +69,19 @@ export function Nav() {
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 px-4">
         <div
           className={cn(
-            'w-full max-w-5xl flex items-center h-12 px-3 rounded transition-all duration-300 border',
+            'w-full max-w-6xl flex items-center h-14 md:h-16 px-4 md:px-5 rounded transition-all duration-300 border',
             scrolled
-              ? 'bg-ink/92 backdrop-blur-xl border-white/[0.09] shadow-[0_8px_40px_rgb(0_0_0_/_0.55)]'
-              : 'bg-ink/80 backdrop-blur-lg border-white/[0.07]'
+              ? 'bg-ink/97 backdrop-blur-xl border-white/[0.10] shadow-[0_8px_40px_rgb(0_0_0_/_0.55)]'
+              : 'bg-ink/90 backdrop-blur-lg border-white/[0.08]'
           )}
         >
           {/* ── Logo (esquerda) ── */}
-          <Link href="/" aria-label="Arvex BR — início" className="flex items-center gap-2 shrink-0 mr-6">
-            <Image
-              src="/logo.png"
-              alt="Arvex"
-              width={28}
-              height={28}
-              className="object-contain rounded-[20px]"
-              priority
-            />
+          <Link href="/" aria-label="Vraxen, início" className="flex items-center shrink-0 mr-6">
             <span
-              className="font-display font-light italic text-paper whitespace-nowrap"
-              style={{ fontSize: '1rem', fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
+              className="wordmark font-display font-light text-paper whitespace-nowrap lowercase"
+              style={{ fontSize: '1.4rem', fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
             >
-              Arvex
+              vraxen<span className="dot text-red">.</span>
             </span>
           </Link>
 
@@ -108,9 +99,9 @@ export function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="flex items-center justify-center w-8 h-8 rounded hover:bg-[#25D366]/12 transition-colors duration-200"
+              className="flex items-center justify-center w-9 h-9 rounded hover:bg-[#25D366]/12 transition-colors duration-200"
             >
-              <svg width="15" height="15" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                 <path
                   d="M16 2C8.268 2 2 8.268 2 16c0 2.47.67 4.784 1.836 6.773L2 30l7.418-1.808A13.93 13.93 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.54 11.54 0 01-5.898-1.612l-.424-.25-4.4 1.072 1.1-4.28-.278-.44A11.558 11.558 0 014.4 16c0-6.396 5.204-11.6 11.6-11.6S27.6 9.604 27.6 16 22.396 27.6 16 27.6zm6.354-8.668c-.348-.174-2.058-1.016-2.378-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.102 1.364-.202.232-.406.26-.754.086-.348-.174-1.47-.542-2.8-1.726-1.034-.922-1.732-2.062-1.934-2.41-.202-.348-.022-.536.152-.708.156-.156.348-.406.522-.61.174-.202.232-.348.348-.58.116-.232.058-.436-.028-.61-.086-.174-.784-1.888-1.074-2.588-.282-.68-.57-.588-.784-.598l-.668-.012c-.232 0-.61.086-.928.434-.32.348-1.218 1.19-1.218 2.9s1.246 3.364 1.42 3.596c.174.232 2.452 3.744 5.942 5.252.83.358 1.478.572 1.982.732.832.264 1.59.226 2.188.138.668-.1 2.058-.842 2.348-1.654.29-.812.29-1.508.204-1.654-.086-.146-.32-.232-.668-.406z"
                   fill="#25D366"
@@ -120,7 +111,7 @@ export function Nav() {
 
             <Link
               href="/contato"
-              className="inline-flex items-center font-mono text-[11px] uppercase tracking-widest bg-paper text-ink px-4 py-2 rounded hover:bg-paper-dim transition-colors duration-200 font-medium"
+              className="inline-flex items-center font-mono text-[12px] uppercase tracking-widest bg-paper text-ink px-5 py-2.5 rounded hover:bg-paper-dim transition-colors duration-200 font-medium"
             >
               Agendar
             </Link>
@@ -155,10 +146,9 @@ export function Nav() {
             className="fixed inset-0 z-[55] bg-ink flex flex-col"
           >
             <div className="flex items-center justify-between px-6 h-16 border-b border-white/[0.06]">
-              <Link href="/" className="flex items-center gap-2">
-                <Image src="/logo.png" alt="Arvex" width={24} height={24} className="object-contain rounded-[20px]" />
-                <span className="font-display font-light italic text-paper" style={{ fontSize: '1rem', fontVariationSettings: '"SOFT" 60' }}>
-                  Arvex
+              <Link href="/" className="flex items-center">
+                <span className="wordmark font-display font-light text-paper lowercase" style={{ fontSize: '1.15rem', fontVariationSettings: '"SOFT" 60' }}>
+                  vraxen<span className="dot text-red">.</span>
                 </span>
               </Link>
               <button onClick={() => setOpen(false)} aria-label="Fechar menu" className="text-paper-soft hover:text-paper">

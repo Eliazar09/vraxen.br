@@ -18,7 +18,7 @@ export function LogoStrip() {
     <section className="border-b border-white/[0.06] overflow-hidden py-5" aria-label="Clientes atendidos">
       <div className="container mb-4">
         <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-paper-soft/25 text-center">
-          Empresas que confiam na Arvex
+          Empresas que confiam na Vraxen
         </p>
       </div>
 

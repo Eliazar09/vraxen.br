@@ -38,12 +38,12 @@ const SEGMENTS = [
 ];
 
 const SERVICES = [
-  { id: 'landing-page',       label: 'Landing Page',        price: 'R$ 680',      Icon: Globe,          desc: '1 página objetiva para apresentar seu negócio e captar clientes' },
-  { id: 'site-institucional', label: 'Site Institucional',  price: 'R$ 1.200',    Icon: Wrench,         desc: 'Site com múltiplas páginas — home, sobre, serviços, contato'     },
-  { id: 'site-dashboard',     label: 'Site + Dashboard',    price: 'R$ 1.680',    Icon: LayoutDashboard,desc: 'Site institucional com painel para gerir produtos e cadastros'     },
-  { id: 'sistema',            label: 'Sistema Web / CRM',   price: 'Sob consulta',Icon: Code2,          desc: 'Agendamento, CRM e sistemas sob medida para o seu negócio'        },
-  { id: 'automacao',          label: 'Automação WhatsApp',  price: 'Sob consulta',Icon: Zap,            desc: 'Atendimento automático e fluxos inteligentes no WhatsApp'         },
-  { id: 'outro',              label: 'Outro / Não sei',     price: 'Vamos ver',   Icon: HelpCircle,     desc: 'Me conta o que você precisa e encontramos a melhor solução'      },
+  { id: 'site',               label: 'Site / Landing Page', Icon: Globe,          desc: 'Site profissional sob medida para apresentar seu negócio e captar clientes' },
+  { id: 'site-institucional', label: 'Site Institucional',  Icon: Wrench,         desc: 'Site com múltiplas páginas, home, sobre, serviços, contato'     },
+  { id: 'site-dashboard',     label: 'Site + Dashboard',    Icon: LayoutDashboard,desc: 'Site institucional com painel para gerir produtos e cadastros'     },
+  { id: 'sistema',            label: 'Sistema Web / ERP',   Icon: Code2,          desc: 'ERP, painel administrativo, e-commerce e sistemas sob medida'      },
+  { id: 'automacao',          label: 'Automação WhatsApp',  Icon: Zap,            desc: 'Atendimento automático e fluxos inteligentes no WhatsApp'         },
+  { id: 'outro',              label: 'Outro / Não sei',     Icon: HelpCircle,     desc: 'Me conta o que você precisa e encontramos a melhor solução'      },
 ];
 
 const GOALS = [
@@ -208,7 +208,7 @@ export function ContactForm() {
           }),
         });
       } catch (apiErr) {
-        // API falhou — sem travar o usuário; WhatsApp é o fallback
+        // API falhou, sem travar o usuário; WhatsApp é o fallback
         console.warn('[ContactForm] API /contact indisponível:', apiErr);
       }
 
@@ -231,18 +231,18 @@ export function ContactForm() {
           const pdfWidth = pdf.internal.pageSize.getWidth();
           const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
           pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-          pdf.save(`Briefing_Arvex_${_data.name ? _data.name.replace(/\s+/g, '') : 'Projeto'}.pdf`);
+          pdf.save(`Briefing_Vraxen_${_data.name ? _data.name.replace(/\s+/g, '') : 'Projeto'}.pdf`);
           pdfOk = true;
         } catch (pdfErr) {
           console.error('[ContactForm] Falha ao gerar PDF:', pdfErr);
-          // Não trava — continua para o WhatsApp mesmo sem PDF
+          // Não trava, continua para o WhatsApp mesmo sem PDF
         }
       }
 
       // ── Monta mensagem do WhatsApp ────────────────────────────────────────────
       const pdfNote = pdfOk
         ? '_💡 Olá, acabei de gerar meu briefing detalhado em PDF pelo seu site! Estou enviando o arquivo PDF em anexo logo abaixo para darmos andamento._ 👇'
-        : '_💡 Olá, vim pelo site da Arvex e gostaria de dar andamento ao meu projeto!_';
+        : '_💡 Olá, vim pelo site da Vraxen e gostaria de dar andamento ao meu projeto!_';
 
       const message = `*Novo Contato via Site* 🌐
 
@@ -525,7 +525,7 @@ ${pdfNote}`;
                     error={errors.currentSiteUrl?.message}
                   />
                   <p className="font-mono text-[9px] text-paper-soft/30 tracking-wide">
-                    Opcional — mas ajuda muito na análise
+                    Opcional, mas ajuda muito na análise
                   </p>
                 </motion.div>
               )}
@@ -547,7 +547,7 @@ ${pdfNote}`;
               <Controller control={control} name="service"
                 render={({ field }) => (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {SERVICES.map(({ id, label, price, Icon, desc }) => {
+                    {SERVICES.map(({ id, label, Icon, desc }) => {
                       const selected = field.value === id;
                       return (
                         <button
@@ -568,12 +568,6 @@ ${pdfNote}`;
                                 {label}
                               </span>
                             </div>
-                            <span className={cn(
-                              'font-mono text-[9px] uppercase tracking-widest',
-                              selected ? 'text-red' : 'text-paper-soft/40'
-                            )}>
-                              {price}
-                            </span>
                           </div>
                           <p className="font-sans text-xs text-paper-dim leading-relaxed">
                             {desc}
@@ -700,7 +694,7 @@ ${pdfNote}`;
                       Quer agendar uma videochamada também?
                     </p>
                     <p className="font-sans text-xs text-paper-dim leading-relaxed">
-                      30 min de Google Meet para entender o projeto, tirar dúvidas e já sair com uma direção clara — sem custo, sem compromisso.
+                      30 min de Google Meet para entender o projeto, tirar dúvidas e já sair com uma direção clara, sem custo, sem compromisso.
                     </p>
                   </div>
                 </div>
@@ -736,7 +730,7 @@ ${pdfNote}`;
                   )}
                 />
 
-                {/* Calendário — só aparece se escolheu videochamada */}
+                {/* Calendário, só aparece se escolheu videochamada */}
                 {contactMethod === 'meet' && (
                   <motion.div
                     initial={{ opacity: 0, y: 12 }}
@@ -800,7 +794,7 @@ ${pdfNote}`;
           )}
         </AnimatePresence>
 
-        {/* ── Consentimento LGPD — visível apenas na última etapa ──────────────── */}
+        {/* ── Consentimento LGPD, visível apenas na última etapa ──────────────── */}
         {step === STEPS.length - 1 && (
           <Controller
             control={control}
@@ -871,7 +865,7 @@ ${pdfNote}`;
               type="submit"
               disabled={loading}
               className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest bg-red text-paper px-8 py-3.5 hover:bg-red-deep transition-colors active:scale-[0.98] disabled:opacity-60"
-              style={{ boxShadow: '0 0 32px rgb(230 57 70 / 0.25)' }}
+              style={{ boxShadow: '0 0 32px rgb(239 6 6 / 0.25)' }}
             >
               {loading ? (
                 <><Loader2 size={13} className="animate-spin" /> Enviando...</>

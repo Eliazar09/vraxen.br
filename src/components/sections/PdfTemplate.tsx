@@ -21,7 +21,7 @@ export const PdfTemplate = React.forwardRef<HTMLDivElement, { data: FormData }>(
     >
       <div style={{ borderBottom: '1px solid #333', paddingBottom: '30px', marginBottom: '30px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h1 style={{ color: '#e63946', fontSize: '32px', margin: 0, letterSpacing: '2px', fontWeight: 300 }}>ARVEX AGENCY</h1>
+          <h1 style={{ fontSize: '32px', margin: 0, letterSpacing: '1px', fontWeight: 300, color: '#EFEEE8' }}>vraxen<span style={{ color: '#EF0606' }}>.</span></h1>
           <p style={{ color: '#888', fontSize: '14px', margin: '5px 0 0 0', fontWeight: 300 }}>Briefing de Projeto Digital</p>
         </div>
         <div style={{ textAlign: 'right' }}>
@@ -32,13 +32,13 @@ export const PdfTemplate = React.forwardRef<HTMLDivElement, { data: FormData }>(
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px', marginBottom: '40px' }}>
         <div>
-          <h3 style={{ fontSize: '12px', color: '#e63946', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>Dados do Cliente</h3>
+          <h3 style={{ fontSize: '12px', color: '#EF0606', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>Dados do Cliente</h3>
           <p style={{ margin: '5px 0', fontSize: '14px' }}><strong style={{ color: '#999' }}>Nome:</strong> {data.name || 'Não informado'}</p>
           <p style={{ margin: '5px 0', fontSize: '14px' }}><strong style={{ color: '#999' }}>Email:</strong> {data.email}</p>
           <p style={{ margin: '5px 0', fontSize: '14px' }}><strong style={{ color: '#999' }}>WhatsApp:</strong> {data.whatsappCode} {data.whatsappNumber}</p>
         </div>
         <div>
-          <h3 style={{ fontSize: '12px', color: '#e63946', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>Empresa do Cliente</h3>
+          <h3 style={{ fontSize: '12px', color: '#EF0606', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>Empresa do Cliente</h3>
           <p style={{ margin: '5px 0', fontSize: '14px' }}><strong style={{ color: '#999' }}>Nome:</strong> {data.company || 'Não informada'}</p>
           <p style={{ margin: '5px 0', fontSize: '14px' }}><strong style={{ color: '#999' }}>Segmento:</strong> {data.segment}</p>
           <p style={{ margin: '5px 0', fontSize: '14px' }}><strong style={{ color: '#999' }}>Site Atual:</strong> {data.hasSite === 'sim' ? data.currentSiteUrl || 'Sim, possui' : 'Não possui'}</p>
@@ -46,7 +46,7 @@ export const PdfTemplate = React.forwardRef<HTMLDivElement, { data: FormData }>(
       </div>
 
       <div style={{ backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', padding: '30px', borderRadius: '8px', marginBottom: '40px' }}>
-        <h3 style={{ fontSize: '12px', color: '#e63946', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '15px' }}>Escopo do Serviço</h3>
+        <h3 style={{ fontSize: '12px', color: '#EF0606', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '15px' }}>Escopo do Serviço</h3>
         <p style={{ fontSize: '20px', margin: '0 0 15px 0', fontWeight: 300 }}>{data.service}</p>
         <div style={{ display: 'flex', gap: '40px', marginTop: '20px' }}>
           <div>
@@ -61,8 +61,8 @@ export const PdfTemplate = React.forwardRef<HTMLDivElement, { data: FormData }>(
       </div>
 
       <div style={{ flex: 1 }}>
-        <h3 style={{ fontSize: '12px', color: '#e63946', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '15px' }}>Detalhes e Referências do Projeto</h3>
-        <div style={{ backgroundColor: 'rgba(255,255,255,0.01)', padding: '20px', borderLeft: '2px solid #e63946' }}>
+        <h3 style={{ fontSize: '12px', color: '#EF0606', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '15px' }}>Detalhes e Referências do Projeto</h3>
+        <div style={{ backgroundColor: 'rgba(255,255,255,0.01)', padding: '20px', borderLeft: '2px solid #EF0606' }}>
           <p style={{ fontSize: '14px', lineHeight: '1.7', color: '#ccc', whiteSpace: 'pre-wrap', margin: 0 }}>
             {data.message}
           </p>
@@ -70,7 +70,7 @@ export const PdfTemplate = React.forwardRef<HTMLDivElement, { data: FormData }>(
       </div>
 
       <div style={{ borderTop: '1px solid #333', paddingTop: '30px', marginTop: '40px' }}>
-        <h3 style={{ fontSize: '12px', color: '#e63946', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>Próximos Passos (Retorno)</h3>
+        <h3 style={{ fontSize: '12px', color: '#EF0606', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' }}>Próximos Passos (Retorno)</h3>
         {data.contactMethod === 'meet' ? (
           <p style={{ fontSize: '14px', margin: 0, color: '#aaa' }}>
             O cliente solicitou uma reunião de alinhamento via <strong>Google Meet</strong> agendada para <strong>{data.meetDate} às {data.meetTime}</strong>.
@@ -84,7 +84,7 @@ export const PdfTemplate = React.forwardRef<HTMLDivElement, { data: FormData }>(
       
       <div style={{ textAlign: 'center', marginTop: '50px' }}>
         <p style={{ fontSize: '10px', color: '#444', letterSpacing: '2px', textTransform: 'uppercase', margin: 0 }}>
-          ARVEXAGENCY.ONLINE • CREATIVE STUDIO
+          VRAXEN.ONLINE • CREATIVE STUDIO
         </p>
       </div>
     </div>

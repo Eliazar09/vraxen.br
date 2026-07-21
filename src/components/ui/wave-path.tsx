@@ -13,7 +13,9 @@ export function WavePath({ className, ...props }: WWavePathProps) {
   let reqId: number | null = null;
 
   useEffect(() => {
+    // Executa uma vez na montagem para desenhar o path inicial.
     setPath(progress);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const setPath = (progress: number) => {

@@ -15,7 +15,7 @@ export const faq: FaqItem[] = [
     id: '2',
     question: 'Como funciona o processo de pagamento?',
     answer:
-      'Trabalhamos com 50% de entrada antes de começar e 50% na entrega. Em projetos acima de R$10k, parcelamos em até 3 vezes sem juros via PIX ou cartão.',
+      'Tudo fica definido em contrato antes de começar: uma parte na aprovação da proposta e o restante na entrega. Condições e parcelamento são combinados caso a caso, de forma transparente e sem surpresa.',
   },
   {
     id: '3',
@@ -33,7 +33,7 @@ export const faq: FaqItem[] = [
     id: '5',
     question: 'Vocês usam inteligência artificial nos projetos?',
     answer:
-      'Usamos IA como ferramenta de produtividade — para pesquisa, geração de variações e otimização. O design, a estratégia e o código são revisados e construídos por humanos. IA acelera, não substitui julgamento.',
+      'Usamos IA como ferramenta de produtividade, para pesquisa, geração de variações e otimização. O design, a estratégia e o código são revisados e construídos por humanos. IA acelera, não substitui julgamento.',
   },
   {
     id: '6',
@@ -51,6 +51,6 @@ export const faq: FaqItem[] = [
     id: '8',
     question: 'Quanto custa um projeto?',
     answer:
-      'O investimento varia de acordo com o escopo, complexidade e prazo de cada projeto. Conversamos sobre valores na call de briefing — agende gratuitamente e sem compromisso.',
+      'O investimento varia de acordo com o escopo, complexidade e prazo de cada projeto. Conversamos sobre valores na call de briefing, agende gratuitamente e sem compromisso.',
   },
 ];

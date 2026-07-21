@@ -375,7 +375,7 @@ function FallbackGallery({ images }: { images: ImageItem[] }) {
     <div className="grid grid-cols-2 md:grid-cols-3 gap-3 h-full overflow-hidden">
       {normalizedImages.map((img, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={i} src={img.src} alt={img.alt} className="w-full h-40 object-cover" />
+        <img key={i} src={img.src} alt={img.alt} loading="lazy" decoding="async" className="w-full h-40 object-cover" />
       ))}
     </div>
   );

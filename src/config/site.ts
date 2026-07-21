@@ -1,6 +1,6 @@
 export const SITE = {
-  name: 'Arvex Agency',
-  url: 'https://www.arvexagency.online',
+  name: 'Vraxen',
+  url: 'https://www.vraxen.online',
   location: {
     city: 'Boa Vista',
     region: 'RR',
@@ -9,13 +9,13 @@ export const SITE = {
     lng: -60.6758,
   },
   contact: {
-    email: 'arvexagency@outlook.com',
+    email: 'vraxen.support@gmail.com',
     phone: '+55-95-9-8107-5842',
     whatsapp: '5595981075842',
     waBase: 'https://wa.me/5595981075842',
   },
   socials: {
-    instagram: 'https://www.instagram.com/arvexagency/',
+    instagram: 'https://www.instagram.com/vraxen/',
     facebook: 'https://www.facebook.com/profile.php?id=61577662511296',
   },
 } as const;

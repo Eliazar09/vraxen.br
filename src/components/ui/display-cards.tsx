@@ -18,7 +18,7 @@ function DisplayCard({
   icon = <Globe className="size-4 text-red/70" />,
   title = "Sites Premium",
   description = "Do briefing ao deploy em 1–5 dias",
-  date = "A partir de R$ 1.500",
+  date = "Orçamento sob medida",
   titleClassName = "text-red",
 }: DisplayCardProps) {
   return (
@@ -50,12 +50,12 @@ interface DisplayCardsProps {
   cards?: DisplayCardProps[];
 }
 
-export const ARVEX_CARDS: DisplayCardProps[] = [
+export const VRAXEN_CARDS: DisplayCardProps[] = [
   {
     icon: <Globe className="size-4 text-red/70" />,
     title: "Landing Page",
     description: "1 página para captar clientes",
-    date: "R$ 680 · 1 mês grátis · depois R$150/mês",
+    date: "Orçamento sob medida",
     titleClassName: "text-red",
     className:
       "[grid-area:stack] hover:-translate-y-10 " +
@@ -68,7 +68,7 @@ export const ARVEX_CARDS: DisplayCardProps[] = [
     icon: <Zap className="size-4 text-red/70" />,
     title: "Site Institucional",
     description: "Home, sobre, serviços e contato",
-    date: "R$ 1.200 · manutenção R$150/mês",
+    date: "Orçamento sob medida",
     titleClassName: "text-red",
     className:
       "[grid-area:stack] translate-x-16 translate-y-10 hover:-translate-y-1 " +
@@ -81,13 +81,13 @@ export const ARVEX_CARDS: DisplayCardProps[] = [
     icon: <LayoutDashboard className="size-4 text-red/70" />,
     title: "Site + Dashboard",
     description: "Site com painel de gestão integrado",
-    date: "R$ 1.680 · manutenção R$250/mês",
+    date: "Orçamento sob medida",
     titleClassName: "text-red",
     className: "[grid-area:stack] translate-x-32 translate-y-20 hover:translate-y-10",
   },
 ];
 
-export default function DisplayCards({ cards = ARVEX_CARDS }: DisplayCardsProps) {
+export default function DisplayCards({ cards = VRAXEN_CARDS }: DisplayCardsProps) {
   return (
     <div className="grid [grid-template-areas:'stack'] place-items-center opacity-100 animate-in fade-in-0 duration-700">
       {cards.map((cardProps, index) => (
