@@ -47,6 +47,11 @@ export const metadata: Metadata = {
     "desenvolvimento web Boa Vista Roraima Brasil",
   ],
   alternates: alternates(''),
+  icons: {
+    icon: '/logo.png?v=2',
+    shortcut: '/logo.png?v=2',
+    apple: '/logo.png?v=2',
+  },
   openGraph: {
     title: "Vraxen | Sites, Sistemas e Automação",
     description:

@@ -35,10 +35,6 @@ const CircularRevealHeading = dynamic(
   { ssr: false, loading: () => null }
 );
 
-const InfiniteGallery = dynamic(
-  () => import('@/components/ui/3d-gallery-photography'),
-  { ssr: false, loading: () => <div className="h-[520px] w-full bg-ink animate-pulse" /> }
-);
 
 
 export const metadata: Metadata = {
@@ -168,41 +164,6 @@ export default function HomePage() {
       <ServicesFlow />
       <ProjectsGrid />
 
-      {/* Galeria 3D, visual imersivo dos projetos */}
-      <section className="relative border-b border-white/[0.06] overflow-hidden bg-ink" aria-label="Galeria de projetos">
-        <div className="container pt-16 pb-4">
-          <p className="section-label mb-3">GALERIA</p>
-          <h2
-            className="font-display font-light text-paper leading-tight"
-            style={{ fontSize: 'var(--fs-h2)' }}
-          >
-            Projetos que<br />
-            <span style={{ color: 'rgb(var(--red))' }}>falam por si.</span>
-          </h2>
-          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-paper-soft/30 mt-6">
-            Role o mouse para navegar
-          </p>
-        </div>
-        <InfiniteGallery
-          images={[
-            { src: '/projects/toka-restaurante.png',    alt: 'Toka Restaurante'      },
-            { src: '/projects/somos-green-life.png',    alt: 'Somos Green Life'      },
-            { src: '/projects/crevally-black.png',      alt: 'Crevally Black'        },
-            { src: '/projects/rafael-mota-toyota.png',  alt: 'Rafael Mota Toyota'    },
-            { src: '/projects/hospital-vet.png',        alt: 'Hospital Veterinário'  },
-            { src: '/projects/nova-store.png',          alt: 'Nova Living'           },
-            { src: '/projects/financa-br.png',          alt: 'Meridian'              },
-            { src: '/projects/automacao-prospeccao.png',alt: 'Automação Prospecção'  },
-            { src: '/projects/somos-green-life.png',    alt: 'Green Life 2'          },
-            { src: '/projects/crevally-black.png',      alt: 'Crevally 2'            },
-          ]}
-          speed={1.2}
-          visibleCount={10}
-          className="h-[520px] w-full"
-          fadeSettings={{ fadeIn: { start: 0.05, end: 0.25 }, fadeOut: { start: 0.4, end: 0.43 } }}
-          blurSettings={{ blurIn: { start: 0.0, end: 0.1 }, blurOut: { start: 0.4, end: 0.43 }, maxBlur: 6.0 }}
-        />
-      </section>
 
       <BenefitsSection />
       <StackSection />

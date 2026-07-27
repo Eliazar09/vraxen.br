@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Send, MessageCircle } from 'lucide-react';
 import { waLink } from '@/config/site';
@@ -259,8 +260,8 @@ export function Chatbot() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] shrink-0">
               <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-full bg-red/15 border border-red/30 flex items-center justify-center">
-                  <span className="wordmark font-display text-paper lowercase text-sm">v<span className="text-red">.</span></span>
+                <span className="w-9 h-9 rounded-full overflow-hidden border border-white/15 bg-white flex items-center justify-center shrink-0">
+                  <Image src="/logo.png?v=2" alt="Vraxen" width={36} height={36} className="w-full h-full object-cover" />
                 </span>
                 <div>
                   <p className="font-sans text-sm text-paper font-medium leading-none">Vraxen</p>

@@ -4,7 +4,7 @@ import { services } from '@/content/services';
 import { Reveal } from '@/components/primitives/RevealText';
 import { MagneticLink } from '@/components/primitives/MagneticLink';
 import { alternates } from '@/config/i18n';
-import ServicosMenuClient from './ServicosMenuClient';
+import { ServicesExpandingGrid } from './ServicesExpandingGrid';
 import { ServicosDetail } from './ServicosDetail';
 
 export const metadata: Metadata = {
@@ -15,24 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function ServicosPage() {
-  const serviceImages: Record<string, string> = {
-    sites: '/services/sites.png',
-    sistemas: '/services/sistemas.png',
-    automacao: '/services/automacao.png',
-  };
-
-  const menuItems = services.map((s) => ({
-    link: `/servicos/${s.slug}`,
-    text: s.title,
-    image: serviceImages[s.slug] || `/services/sites.png`,
-  }));
-
   return (
     <>
-      {/* FlowingMenu, full viewport */}
-      <div className="relative w-full" style={{ height: '100dvh', paddingTop: '80px' }}>
-        <ServicosMenuClient items={menuItems} />
-      </div>
+      {/* Painéis expansíveis clicáveis (sem imagens) */}
+      <ServicesExpandingGrid />
 
       {/* Detalhe de cada serviço, com parallax e scroll reveals */}
       <ServicosDetail services={services} />

@@ -50,13 +50,13 @@ export function HeroVideo() {
       style={{ minHeight: '100svh' }}
       aria-label="Apresentação"
     >
-      {/* ── Vídeo de fundo ── */}
-      <div className="absolute inset-0 z-0 flex items-center justify-center">
+      {/* ── Vídeo de fundo (escondido no celular: fundo branco limpo) ── */}
+      <div className="absolute inset-0 z-0 hidden md:flex items-center justify-center">
         <motion.div
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.8, ease: EASE }}
-          className="w-[80%] h-[80%] md:w-full md:h-full"
+          className="w-full h-full"
         >
           <video
             src={VIDEO_URL}
@@ -153,12 +153,12 @@ export function HeroVideo() {
               </Link>
             </motion.div>
 
-            {/* Idiomas */}
+            {/* Idiomas, chips no desktop */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.15, ease: EASE }}
-              className="flex flex-wrap items-center gap-2.5 mt-7"
+              className="hidden md:flex flex-wrap items-center gap-2.5 mt-7"
             >
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-black/40 mr-1">
                 Falamos
@@ -177,6 +177,16 @@ export function HeroVideo() {
                 </motion.span>
               ))}
             </motion.div>
+
+            {/* Idiomas, texto simples no celular */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.15, ease: EASE }}
+              className="md:hidden mt-6 font-sans text-[13px] text-black/55"
+            >
+              Atendemos em português, espanhol e inglês.
+            </motion.p>
           </div>
 
           {/* Bloco direito, tags (escondido no celular para não poluir) */}

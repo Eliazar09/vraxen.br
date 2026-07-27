@@ -109,11 +109,11 @@ export function CareersContent() {
               Você leva
             </p>
             <div
-              className="font-display font-light leading-none flex items-end"
-              style={{ fontSize: 'clamp(4rem, 15vw, 11rem)' }}
+              className="font-display font-light leading-none flex items-end justify-center max-w-full flex-nowrap whitespace-nowrap"
+              style={{ fontSize: 'clamp(2.6rem, 13vw, 11rem)' }}
             >
               <span className="text-paper"><CountUp from={0} to={25} /></span>
-              <span className="text-red mx-2 md:mx-4" style={{ fontSize: '0.5em' }}>a</span>
+              <span className="text-red mx-1.5 md:mx-4" style={{ fontSize: '0.5em' }}>a</span>
               <span
                 style={{
                   background: 'linear-gradient(120deg, #EF0606, rgb(var(--wine-soft)))',
