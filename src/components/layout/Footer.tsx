@@ -84,7 +84,7 @@ export function Footer() {
               <div className="mt-4 flex gap-4">
                 {/* Instagram */}
                 <a
-                  href="https://www.instagram.com/vraxen/"
+                  href="https://www.instagram.com/vraxenagency/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"

@@ -15,7 +15,7 @@ export const SITE = {
     waBase: 'https://wa.me/5595981075842',
   },
   socials: {
-    instagram: 'https://www.instagram.com/vraxen/',
+    instagram: 'https://www.instagram.com/vraxenagency/',
     facebook: 'https://www.facebook.com/profile.php?id=61577662511296',
   },
 } as const;

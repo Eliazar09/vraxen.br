@@ -48,7 +48,7 @@ export function SocialConnect() {
           <div className="inline-flex items-center gap-2 bg-ink-2 border border-white/[0.08] rounded-full p-3">
             {/* Instagram */}
             <a
-              href="https://www.instagram.com/vraxen/"
+              href="https://www.instagram.com/vraxenagency/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram da Vraxen"
