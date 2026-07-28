@@ -5,10 +5,12 @@ import { Cursor } from '@/components/layout/Cursor';
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
 import { ChatbotMount } from '@/components/chatbot/ChatbotMount';
 import { ScrollProgress } from '@/components/primitives/ScrollProgress';
+import { IntroCinematic } from '@/components/layout/IntroCinematic';
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <IntroCinematic />
       <NoiseOverlay />
       <ScrollProgress />
       <Cursor />

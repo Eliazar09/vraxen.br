@@ -19,6 +19,7 @@ const ComparisonSection = dynamic(() => import('@/components/sections/Comparison
 const PricingSection    = dynamic(() => import('@/components/sections/PricingSection').then(m => ({ default: m.PricingSection })));
 const Process           = dynamic(() => import('@/components/sections/Process').then(m => ({ default: m.Process })));
 const Cases             = dynamic(() => import('@/components/sections/Cases').then(m => ({ default: m.Cases })));
+const ProjectConfigurator = dynamic(() => import('@/components/sections/ProjectConfigurator').then(m => ({ default: m.ProjectConfigurator })));
 const Testimonials      = dynamic(() => import('@/components/sections/Testimonials').then(m => ({ default: m.Testimonials })));
 const CareersTeaser     = dynamic(() => import('@/components/sections/CareersTeaser').then(m => ({ default: m.CareersTeaser })));
 const SocialConnect     = dynamic(() => import('@/components/sections/SocialConnect').then(m => ({ default: m.SocialConnect })));
@@ -162,6 +163,7 @@ export default function HomePage() {
       </section>
 
       <ServicesFlow />
+      <ProjectConfigurator />
       <ProjectsGrid />
 
 

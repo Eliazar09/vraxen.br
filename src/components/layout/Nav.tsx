@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SITE } from '@/config/site';
+import { ThemeToggle } from '@/components/layout/ThemeToggle';
 
 const navLinks = [
   { href: '/servicos', label: 'Serviços' },
@@ -94,6 +95,7 @@ export function Nav() {
 
           {/* ── CTA + WhatsApp (direita) ── */}
           <div className="hidden md:flex items-center gap-2 ml-6 shrink-0">
+            <ThemeToggle />
             <a
               href={SITE.contact.waBase}
               target="_blank"
@@ -151,9 +153,12 @@ export function Nav() {
                   vraxen<span className="dot text-red">.</span>
                 </span>
               </Link>
-              <button onClick={() => setOpen(false)} aria-label="Fechar menu" className="text-paper-soft hover:text-paper">
-                <X size={18} />
-              </button>
+              <div className="flex items-center gap-1">
+                <ThemeToggle />
+                <button onClick={() => setOpen(false)} aria-label="Fechar menu" className="text-paper-soft hover:text-paper w-9 h-9 flex items-center justify-center">
+                  <X size={18} />
+                </button>
+              </div>
             </div>
 
             <nav className="flex flex-col px-6 pt-8 gap-0" aria-label="Menu mobile">

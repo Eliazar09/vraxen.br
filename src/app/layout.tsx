@@ -152,6 +152,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`dark ${fraunces.variable} ${manrope.variable} ${jetbrains.variable}`}
     >
       <head>
+        {/* Aplica o tema salvo antes da pintura, evita flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');var d=document.documentElement;if(t==='light'){d.classList.remove('dark');d.classList.add('light');}else{d.classList.add('dark');d.classList.remove('light');}}catch(e){}})();",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
