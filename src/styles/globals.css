@@ -33,6 +33,17 @@
     transition: background-color 0.4s ease, color 0.4s ease;
   }
 
+  /* overflow-x:hidden faz o overflow-y virar auto, o que transforma
+     html/body em contexto de rolagem e QUEBRA todo position:sticky
+     descendente. overflow-x:clip corta o transbordo horizontal sem
+     criar esse contexto. As regras acima ficam como fallback. */
+  @supports (overflow-x: clip) {
+    html,
+    body {
+      overflow-x: clip;
+    }
+  }
+
   ::selection {
     background-color: rgb(var(--red) / 0.3);
     color: rgb(var(--paper));
