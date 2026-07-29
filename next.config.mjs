@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ['three'],
   // Tree-shaking agressivo de libs de ícones/animação: bundles menores e mais rápidos.
   experimental: {
     optimizePackageImports: ['lucide-react', 'react-icons', 'motion'],

@@ -24,26 +24,6 @@ const sizeConfig = {
   lg: { container: 'h-[300px] w-[300px] md:h-[480px] md:w-[480px]', fontSize: 'text-[10px] md:text-sm',     tracking: 'tracking-[0.35em]', radius: 180, gap: 22, imageSize: 'w-[74%] h-[74%]', textStyle: 'font-medium' },
 };
 
-const usePreloadImages = (images: string[]) => {
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    Promise.all(
-      images.map(
-        (url) =>
-          new Promise<void>((res, rej) => {
-            const img = new Image();
-            img.src = url;
-            img.onload = () => res();
-            img.onerror = rej;
-          })
-      )
-    )
-      .then(() => setLoaded(true))
-      .catch(() => {});
-  }, [images]);
-  return loaded;
-};
-
 const imagePx = { sm: 196, md: 274, lg: 355 };
 
 function ImageOverlay({ image, size = 'md' }: { image: string; size?: 'sm' | 'md' | 'lg' }) {
@@ -69,7 +49,6 @@ function ImageOverlay({ image, size = 'md' }: { image: string; size?: 'sm' | 'md
 export function CircularRevealHeading({ items, centerText, className, size = 'md' }: CircularRevealHeadingProps) {
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const config = sizeConfig[size];
-  const imagesLoaded = usePreloadImages(items.map((i) => i.image));
   const rotatingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -96,7 +75,7 @@ export function CircularRevealHeading({ items, centerText, className, size = 'md
         <g key={index}>
           <text
             className={cn(config.fontSize, config.tracking, config.textStyle, 'uppercase cursor-pointer')}
-            onMouseEnter={() => imagesLoaded && setActiveImage(item.image)}
+            onMouseEnter={() => setActiveImage(item.image)}
             onMouseLeave={() => setActiveImage(null)}
           >
             <textPath
@@ -126,7 +105,7 @@ export function CircularRevealHeading({ items, centerText, className, size = 'md
     >
       {/* Image overlay on hover */}
       <AnimatePresence>
-        {activeImage && imagesLoaded && <ImageOverlay image={activeImage} size={size} />}
+        {activeImage && <ImageOverlay image={activeImage} size={size} />}
       </AnimatePresence>
 
       {/* Inner ring */}
